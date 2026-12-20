@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 11:59:52 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 56a6496f73e1083a1554dd97283538d4c98d9b4675e7f8007bc08055a4030578
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 11:59:46 UTC (signed by DigiCert, serial 0xBC7026CDB3D4E30DDE83E485B1B50F8B; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 11:59 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980924 at 2026-12-20 12:34:03 UTC (block hash 0000000000000000000189de93092b9cb87bff604946be479b5739d04aabe63c; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -50,8 +50,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 56a6496f73e1083a1554dd97283538d4c98d9b4675e7f8007bc08055a4030578) at 2026-12-20 11:59:46 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): reverse_square_functions_knapp_restriction_v2.pdf.tsr certifies reverse_square_functions_knapp_restriction_v2.pdf (SHA-256 b7199f01ce944fd0edabd353044c277a8547974dad9f1bf180168444b62bfbff) at 2026-12-20 11:59:46 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 56a6496f73e1083a1554dd97283538d4c98d9b4675e7f8007bc08055a4030578) — Pending Bitcoin confirmation — submitted 2026-12-20 11:59 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): reverse_square_functions_knapp_restriction_v2.pdf.ots certifies reverse_square_functions_knapp_restriction_v2.pdf (SHA-256 b7199f01ce944fd0edabd353044c277a8547974dad9f1bf180168444b62bfbff) — Pending Bitcoin confirmation — submitted 2026-12-20 11:59 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 56a6496f73e1083a1554dd97283538d4c98d9b4675e7f8007bc08055a4030578) — Confirmed in Bitcoin block #980924 at 2026-12-20 12:34:03 UTC (block 0000000000000000000189de93092b9cb87bff604946be479b5739d04aabe63c).
+- OpenTimestamps (.ots): reverse_square_functions_knapp_restriction_v2.pdf.ots certifies reverse_square_functions_knapp_restriction_v2.pdf (SHA-256 b7199f01ce944fd0edabd353044c277a8547974dad9f1bf180168444b62bfbff) — Confirmed in Bitcoin block #980924 at 2026-12-20 12:34:03 UTC (block 0000000000000000000189de93092b9cb87bff604946be479b5739d04aabe63c).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
