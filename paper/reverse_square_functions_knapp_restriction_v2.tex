@@ -51,13 +51,14 @@ to control the divergence errors for smooth phases. Separately, we prove
 the finite Knapp boundary of Fourier extension for positively curved
 patches and their entire homogeneous cones. For $q>2n/(n-1)$ finite
 and $q=(n+1)a'/(n-1)$ we obtain the sharp Lorentz range from
-$L^{a,u}$ to $L^{q,w}$, namely $u\le w$.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+$L^{a,u}$ to $L^{q,w}$, namely $u\le w$. To the extent permitted by Mathlib, these results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
 \footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt]
 \item \textbf{2026-12-20, 08:42 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25444071}{doi:10.5281/zenodo.25444071} (latest version at \href{https://doi.org/10.5281/zenodo.25444070}{doi:10.5281/zenodo.25444070}); GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v1}
+\item \textbf{2026-12-20, 11:55 UTC} --- v2 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25448753}{doi:10.5281/zenodo.25448753} (mathematics unchanged; Lean~4 formalization added; GitHub tag \texttt{v2}: \url{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v2})
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{To the extent permitted by Mathlib, these results are verified in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using NanoDa 0.4.32; Lean source: \url{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v2/lean}). Details: 22 conditional deductions cover Theorems~1.1, 2.1, and~8.1, Propositions~3.1, 3.2, and~7.1, Lemmas~4.1, 6.1 (integrated (a) and (c), retaining $b^2$ in (c), and initial supremum (b)), and~8.2, Section~7.1, and Corollary~7.2 from six explicit analytic interface structures supplying unformalized PDE, quaternionic Dirichlet, Fourier-analytic, drift, energy, transfer, uniformity, interpolation, weak-extension, and test-family inputs (with the evaluator's zero law on zero-mode data only), alongside 8 unconditional Mathlib proof cores (including the two-mode conjugation test) and 1 abstract interface-consistency witness (abstract consistency only); a separate unconditional uniform integer-sum helper lies outside the 31 comparator targets.}
 \footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{Introduction}
