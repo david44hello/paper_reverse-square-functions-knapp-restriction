@@ -272,8 +272,8 @@ theorem exists_density_compare (hd : 1 ≤ d) {P : Params} (hP : P.Valid) {c C�
     (by positivity) (by nlinarith) (by nlinarith) havg (htail.trans
       (mul_le_mul_of_nonneg_left hlow (by norm_num : (0 : ℝ) ≤ 1 / 2)))
 
-/-- (6.1). The diagonal current is multiplied by the number `K = C h^{-dη}` of caps that interact, so
-that its density dominates the coherent density. -/
+/-- (6.1). The diagonal current is multiplied by `K = C h^{-dη}`, an upper bound for the number of caps that
+interact, so that its density dominates the coherent density. -/
 theorem exists_middle (hd : 1 ≤ d) {P : Params} (hP : P.Valid) {c C₀ η σ : ℝ} (hc : 0 < c)
     (hη : 0 < η) (hη' : η < 1 / 8) (hσ : 0 < σ) (hσ' : σ < 1 / 4) :
     ∃ C h₀ : ℝ, 1 ≤ C ∧ 0 < h₀ ∧ h₀ < 1 ∧ ∀ S : Setup d,

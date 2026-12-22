@@ -28,7 +28,7 @@ Proposition 7.1 is the case `r = 2n/(n-1)` of the first two forms of Theorem 1.1
 
 ## The three hypotheses
 
-They are definitions of type `Prop`, not axioms. One of the three results is published in a journal, two are in preprints. A reader who accepts the cited theorem can supply it, and Lean then gives the result of the paper.
+They are definitions of type `Prop`, not axioms. One of the three results is published in a journal, two are in preprints. A reader who accepts the cited theorems that a statement takes can supply them, and Lean then gives the result of the paper.
 
 | Hypothesis | Content | Place in the paper | Source | Does the paper argue it? |
 | --- | --- | --- | --- | --- |
@@ -43,13 +43,13 @@ The following results are cited in the paper and are proved here, so they are no
 ## How the statements express the paper
 
 - **Fourier transform.** The paper uses the kernel `e^{-i x·ξ}`. Mathlib's transform has `e^{-2πi x·ξ}`. `FourierSupportedIn`, `freeWave` and `torusFrequencies` contain the factor `2π`.
-- **Caps.** `spatialCap K h c₁ C₁ ϱ θ` is the set of `ξ` with `c₁ ≤ h|ξ| ≤ C₁` whose direction lies in the compact patch `K` and within `ϱ` of `θ`. The centers are `c√h`-separated points of `K`. All constants are arbitrary, and the prefactor `A` is chosen before `h`, the family and the functions.
+- **Caps.** `spatialCap K h c₁ C₁ ϱ θ` is the set of `ξ` with `c₁ ≤ h|ξ| ≤ C₁` whose direction lies in the compact patch `K` and within `ϱ` of `θ`. The centers are `c√h`-separated points of `K`. The constants are arbitrary, with `c > 0` and `c₁ > 0`, and the prefactor `A` is chosen before `h`, the family and the functions.
 - **Families.** A family is indexed by `Fin m` for an arbitrary `m`. A separated family on a compact patch is always finite.
-- **Hypersurfaces.** A smooth hypersurface is locally the zero set of a smooth function with nonzero derivative. The second fundamental form is definite if the second derivative of a suitable defining function is positive on tangent vectors. A patch is any compact subset of the hypersurface.
+- **Hypersurfaces.** A smooth hypersurface is locally the zero set of a smooth function with nonzero derivative. The second fundamental form is definite if the second derivative of a suitable defining function is positive on nonzero tangent vectors. A patch is any compact subset of the hypersurface on which it is definite.
 - **Area.** `areaMeasure S` is the `(n-1)`-dimensional Hausdorff measure restricted to `S`, normalized to agree with Lebesgue measure on flat pieces.
-- **The entire cone.** The measure is `r^{n-2} dr dσ` on `(0, ∞) × S`. A function in `L^a` or `L^{a,u}` need not be integrable for this measure. So its extension `G` is defined as the limit in measure of the extension integrals of the truncations to `1/(R+1) < r < R+1`. The theorems contain the existence of this limit. For integrable functions it is the extension integral.
+- **The entire cone.** The measure is `r^{n-2} dr dσ` on `(0, ∞) × S`. A function in `L^a` or `L^{a,u}` need not be integrable for this measure. So its extension `G` is defined as the limit in measure of the extension integrals of the truncations to `1/(R+1) < r < R+1`. The theorems contain the existence of this limit. For integrable functions it is the extension integral almost everywhere.
 - **Lorentz norms.** `eLorentzNorm f p u μ` is the usual quasi-norm by the distribution function, for `0 < p < ∞` and `0 < u ≤ ∞`.
-- **Values that Lean fills in.** An integral that does not converge is `0` in Lean. In the strong bounds on the patch the data lie in `L^a` with `a > 1` for a finite measure (`patch_area_lt_top`), so the integrals converge. In the Lorentz bound on the patch the integrability is part of the conclusion. On the cone the integrability on each radial shell is part of `IsConeExtension`, and so of the conclusion. The extension operators of Lemma 8.2 act on `L^s` functions on a ball, which are integrable. In this version of Mathlib the `L^p` norm of a non-measurable function is `∞`, so each bound includes the measurability of the output.
+- **Values that Lean fills in.** An integral that does not converge is `0` in Lean. In the strong bounds on the patch the data lie in `L^a` with `a > 1` for a finite measure (`patch_area_lt_top`), so the integrals converge. In the Lorentz bound on the patch the integrability is part of the conclusion. On the cone the integrability on each radial shell is part of `IsConeExtension`, and so of the conclusion. The extension operators of Lemma 8.2 act on `L^s` functions on a ball, which are integrable. In this version of Mathlib the `L^p` norm of a function that is not almost everywhere strongly measurable is `∞`, so each bound includes this measurability of the output.
 - **Theorem 2.1.** The families are trigonometric polynomials with finitely many frequencies of the torus. The statement is stronger than the printed one in one respect: the prefactor does not depend on the orientation of the period lattice.
 - **Necessity in Theorem 8.1.** The patch has nonempty relative interior, as in the paper. The Lorentz bound is assumed only for bounded measurable functions, and for the cone only for those supported in `1 < r < 2`. This makes the statements stronger.
 

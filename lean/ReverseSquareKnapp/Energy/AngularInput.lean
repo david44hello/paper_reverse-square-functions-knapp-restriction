@@ -183,7 +183,7 @@ instance sFinite_angularMeasure (d : ℕ) (h ρ : ℝ) : SFinite (angularMeasure
   infer_instance
 
 /-- (3.5), with a sum of squares over a family: at `p = 2(d+1)/d` the angular average of the squares
-costs at most `h^{-pρ}`. -/
+costs at most `C h^{-pρ}`. -/
 theorem exists_angular_input {d : ℕ} (hd : 1 ≤ d) {κ₁ κ₂ Rv ρ : ℝ} (hκ₁ : 0 < κ₁) (hρ : 0 < ρ)
     (hρ' : ρ < 1 / 4) : ∃ C : ℝ, 0 < C ∧ ∀ (h ℓ : ℝ) (O : Space (d + 1) ≃ₗᵢ[ℝ] Space (d + 1))
       (M : ℕ) (Λ : Finset (Space (d + 1))) (c : Fin M → Space (d + 1) → ℂ), 0 < h → h < 1 →

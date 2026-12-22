@@ -68,7 +68,8 @@ namespace Setup
 
 open CurrentAux BoundsAux RelErrorAux
 
-/-- (5.2): the divergences of the current are small relative to its density. -/
+/-- (5.2): for small `h`, the divergence and the double divergence of the current, multiplied by `|τ|` and `|τ|²`,
+are small relative to its density. -/
 theorem exists_relative_error {d : ℕ} (hd : 1 ≤ d) {P : Params} (hP : P.Valid) :
     ∃ C h₀ : ℝ, 0 < C ∧ 0 < h₀ ∧ h₀ < 1 ∧ ∀ S : Setup d, S.Meets P h₀ →
       ∀ x ∈ regionBody S.times S.wall,
