@@ -1,14 +1,22 @@
-# Comparator Challenge
+# Comparator files
 
-This directory holds the `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and `lakefile.toml` for checking the 31 mapped declarations of `ReverseSquareKnapp` against Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+`Challenge.lean` holds the 17 statements of `lean/ReverseSquareKnapp/Paper/Statements.lean` with open proofs. `comparator.json` lists them, together with the three axioms that a proof may use: `propext`, `Classical.choice` and `Quot.sound`. The definitions are the ones in `lean/ReverseSquareKnapp/Defs/`.
 
-To run the comparison, stage a working directory containing `lean/ReverseSquareKnapp`, `lean/ReverseSquareKnapp.lean`, `lean/lean-toolchain`, `lean/lake-manifest.json`, and the files from `comparator/` (`Challenge.lean`, `comparator.json`, `lakefile.toml`), then run from that staged directory:
+To run the comparison, put these into one folder:
+
+- from `lean/`: `ReverseSquareKnapp/`, `ReverseSquareKnapp.lean`, `lean-toolchain` and `lake-manifest.json`;
+- from `comparator/`: `Challenge.lean`, `comparator.json` and `lakefile.toml`.
+
+Then run in that folder:
 
 ```bash
+lake exe cache get
+lake build ReverseSquareKnapp Challenge
+export PATH="$(dirname "$(lake env which lean)"):$PATH"
 lake comparator
 lake comparator --paranoid
 ```
 
-For an explicit configuration path, pass `--config comparator.json` (Lean 4.35 `lake comparator` takes no positional arguments).
+The third line lets `lake comparator` find the checkers that come with Lean. Both modes should end with `Your solution is okay!`.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see LICENSE.
