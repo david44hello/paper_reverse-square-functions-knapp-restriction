@@ -1,0 +1,243 @@
+version: v0.4
+project:
+  name: >-
+    Reverse square functions and Knapp-boundary Fourier extension for positively curved hypersurfaces and cones
+  description: >-
+    Seventeen compared theorems on Fourier analysis for smooth hypersurfaces and cones with definite
+    curvature in dimension n >= 2. All objects are defined concretely: homogeneous phases, caps and
+    sectors, free waves, square functions, area measure, extension operators and Lorentz
+    quasi-norms. (1) Reverse square function estimates: for frequencies in caps of angular size
+    sqrt(h) with separated centers, the L^r norm of the sum is at most C h^(-gamma) times the L^r
+    norm of the square function, for 2 <= r <= 2n/(n-1), 0 < h < 1 and every gamma > 0. This holds for free
+    waves with the norm of the initial data, for space-time sectors, for general truncated cones
+    and for hypersurfaces. At the endpoint r = 2 of Theorem 1.1 there is no loss. (2) The periodic form at r = 2n/(n-1) on cubic tori in every orientation. (3) Fourier
+    extension from L^a to L^q on the line 1/a = 1 - (n+1)/((n-1)q) for every finite q > 2n/(n-1), for
+    compact patches and for the entire cones over them, with the Lorentz bounds from L^(a,u) to
+    L^(q,w) for 1 <= u <= w, the necessity of u <= w (for u, w >= 1) for patches with nonempty relative
+    interior, and the uniform bound for rescaled graphs behind it. Three results of other authors, two
+    of them from preprints, are explicit hypotheses. PeriodicDirichlet is assumed in (1) for r > 2 and
+    in (2). ChenOpenRange and TaoVargasVegaBilinear are assumed in the bounds of (3) for n >= 3 only,
+    and the uniform bound for rescaled graphs assumes ChenOpenRange for n >= 3. The case r = 2, the case
+    n = 2 of (3) and the necessity of u <= w assume none of them.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA, math.AP]
+  msc2020: [42B10, 42B25, 42B37, 35L05]
+sources:
+- title: "Critical Reverse Square Functions and Knapp-Boundary Fourier Restriction Proven for Positively Curved Hypersurfaces and Cones"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25444070
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25523307
+  relationship: formalizes
+  note: >-
+    Preprint, version 3, December 22, 2026 (doi:10.5281/zenodo.25523307).
+    10.5281/zenodo.25444070 is the concept DOI for all versions. The mathematics is unchanged since
+    version 1 (December 20, 2026). The compared statements follow Theorems 1.1, 2.1 and 8.1 and
+    Lemma 8.2 with the numbers of version 3.
+- title: "Local smoothing for the Euclidean wave equation"
+  authors: [OpenAI]
+  id: https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
+  type: paper
+  location: https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
+  relationship: other
+  note: >-
+    Preprint, October 25, 2026. The existence part of Theorem A.1, for smooth families of data and
+    domains, is the hypothesis PeriodicDirichlet of thm_periodic_estimate, thm_main_free,
+    thm_main_sector, thm_main_cone and thm_main_surface. The library proves the comparison
+    principle and the other facts about the Moore determinant that it uses.
+- title: "Critical local smoothing for convex homogeneous phases, with applications to Fourier restriction and Bochner–Riesz means"
+  authors: [Xi Chen]
+  id: 10.5281/zenodo.23965051
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23965051
+  relationship: other
+  note: >-
+    Preprint, November 4, 2026. Theorem 1.6, for finite input exponents, is the hypothesis
+    ChenOpenRange. It is used for n >= 3 in thm_knapp_patch_strong, thm_knapp_cone_strong,
+    thm_knapp_patch_lorentz, thm_knapp_cone_lorentz and, with n = d + 1, in lem_uniform_diagonal.
+- title: "A bilinear approach to the restriction and Kakeya conjectures"
+  authors: [T. Tao, A. Vargas, L. Vega]
+  id: 10.1090/S0894-0347-98-00278-1
+  type: paper
+  location: https://doi.org/10.1090/S0894-0347-98-00278-1
+  relationship: other
+  note: >-
+    J. Amer. Math. Soc. 11 (1998), 967-1000. Theorem 2.3 at the exponent 4n/(3n-2) is the
+    hypothesis TaoVargasVegaBilinear, used for n >= 3 in the four bounds of Theorem 8.1.
+- title: "The square function estimates for cones in arbitrary dimensions and elliptic quadrics"
+  authors: [Faruk Temur]
+  id: "arXiv:2611.07085"
+  type: paper
+  location: https://arxiv.org/abs/2611.07085
+  relationship: background
+  note: "Reverse square function estimates for round cones and elliptic quadrics. Not a hypothesis."
+- title: "The sharp Fourier extension estimate for the sphere"
+  authors: [Pang-hung Chung]
+  id: "arXiv:2611.11060"
+  type: paper
+  location: https://arxiv.org/abs/2611.11060
+  relationship: background
+  note: "The boundary estimate of Theorem 8.1 for the sphere. Not a hypothesis."
+- title: "Slicing surfaces and Fourier restriction conjecture"
+  authors: [Fabio Nicola]
+  id: "arXiv:0804.3696"
+  type: paper
+  location: https://arxiv.org/abs/0804.3696
+  relationship: background
+  note: "The slicing argument for cones. Not a hypothesis."
+related_formalizations:
+- id: https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/56f27a50b0290d9894aa94d957548051450983de/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 3 of the same paper (tag v3). In the library of this
+    package, the definitions, statements and proofs are the same. The definitions stand in one
+    file, and some comments are clearer. This package adds RegistryChallenge.lean, which states the seventeen theorems together with all their
+    definitions and imports only Mathlib.
+- id: https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/70e57380d5baa2b5a925b2425472c09f6bac57bd/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the same paper. They deduce the main statements for
+    abstract records of functions from explicit analytic hypotheses. The library of version 3 replaces
+    them. It states and proves the theorems for the concrete objects, and it reuses one
+    elementary lemma on exponents.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Reverse square functions and Knapp-boundary Fourier extension for positively curved hypersurfaces and cones
+  abstract: >-
+    Machine-checked proofs of the main theorems of the source paper, in part from three assumed
+    results of other authors: reverse square function
+    estimates with arbitrarily small power loss up to the critical exponent, for separated caps on
+    compact patches of general smooth cones and hypersurfaces with definite curvature, and the strong
+    and Lorentz bounds of Fourier extension on the finite scaling line for compact patches and the
+    entire cones over them. For u, w >= 1 and patches with nonempty relative interior the condition
+    u <= w on the Lorentz indices is necessary. Three results of other authors enter as explicit hypotheses:
+    PeriodicDirichlet in the reverse square function estimates for r > 2, and ChenOpenRange and
+    TaoVargasVegaBilinear in the extension bounds for n >= 3.
+status:
+  completeness: complete
+  scope: >-
+    The seventeen compared theorems state the three main theorems of the paper with all their
+    parts, Lemma 8.2 and the finiteness of the area of a patch. The four theorems at r = 2 are the
+    endpoint of Theorem 1.1 without loss, which its last sentence states for free waves, sectors and
+    hypersurfaces, and Corollary 7.2 for general cones. Theorems 1.1 (for r > 2) and 2.1
+    assume PeriodicDirichlet. The bounds of Theorem 8.1 for n >= 3 assume ChenOpenRange and
+    TaoVargasVegaBilinear. Lemma 8.2 assumes ChenOpenRange for d >= 2. The other statements assume
+    no outside result. The intermediate results of the paper are proved in the library, some of
+    them in another or weaker form, some from PeriodicDirichlet. CLAIM_MAP.tsv lists them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    The compared statements are those of the paper or stronger. The prefactor of Theorem 2.1 is
+    also uniform in the orientation of the period lattice. The extension of a function from the
+    entire cone is the limit in measure of the extensions of its radial truncations, and its
+    existence is part of the conclusion. The necessity statements assume the Lorentz bound for
+    bounded measurable functions only, for u, w >= 1 and patches with nonempty relative interior, as
+    in the paper. Several proofs differ from the printed ones.
+    WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
+alignment:
+  namespace: ReverseSquareKnapp
+  statements:
+  - source: "Theorem 1.1 (free waves), Section 1. First estimate, on R^n x [-1,1], for 2 <= r <= 2n/(n-1), 0 < h < 1 and every loss exponent gamma > 0, for the curved phases of Section 1 and Schwartz data with frequencies in caps with c sqrt(h)-separated centers. It assumes PeriodicDirichlet. The norm on the right is taken on the initial data. A bounded number of separated families follows by the triangle inequality."
+    lean: ReverseSquareKnapp.thm_main_free
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (space-time sectors), Section 1. Second estimate, on R^(n+1), for Schwartz functions with frequencies in the sectors |lambda + phi(xi)| <= C0 over the same separated spatial caps, with the same range and loss. It assumes PeriodicDirichlet."
+    lean: ReverseSquareKnapp.thm_main_sector
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (general truncated cones), Sections 1 and 7.1. The cone form of the abstract and of Section 7.1: every smooth cone in R^(n+1) with definite transverse curvature, over a compact set of unit directions, for Schwartz functions with frequencies in separated sectors, with the same range and loss. It assumes PeriodicDirichlet."
+    lean: ReverseSquareKnapp.thm_main_cone
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (hypersurfaces), Sections 1 and 7.1. Compact patches of smooth hypersurfaces in R^n with definite second fundamental form, for Schwartz functions with frequencies in caps of radius C0 sqrt(h) and normal thickness C0 h with c sqrt(h)-separated centers, with the same range and loss. It assumes PeriodicDirichlet."
+    lean: ReverseSquareKnapp.thm_main_surface
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (r = 2, free waves), Section 1. The endpoint r = 2 of thm_main_free, printed in Theorem 1.1, for the same data. No loss and no outside input."
+    lean: ReverseSquareKnapp.thm_main_free_two
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (r = 2, space-time sectors), Section 1. The endpoint r = 2 of thm_main_sector, printed in Theorem 1.1, for the same data. No loss and no outside input."
+    lean: ReverseSquareKnapp.thm_main_sector_two
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (r = 2, general truncated cones), Section 7.2. The endpoint r = 2 of thm_main_cone, printed in Corollary 7.2, for the same data. No loss and no outside input."
+    lean: ReverseSquareKnapp.thm_main_cone_two
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (r = 2, hypersurfaces), Section 1. The endpoint r = 2 of thm_main_surface, printed in Theorem 1.1, for the same data. No loss and no outside input."
+    lean: ReverseSquareKnapp.thm_main_surface_two
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.1, Section 2. Cubic torus of any side and any orientation, cap radii C0 h^(1/2-eta) with 0 < eta < 1/8 and c sqrt(h)-separated centers, loss h^(-Cn eta) where Cn depends only on n. It assumes PeriodicDirichlet. The prefactor may depend on the side, but not on the orientation."
+    lean: ReverseSquareKnapp.thm_periodic_estimate
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 8.2, Section 8.1. Uniform L^s bound, s > p_c, for the graph operators rescaled by 0 < r <= 1, for every smooth phase with positive definite Hessian on an open set and every compact set of centers whose closed balls of one fixed radius lie in that set. For d >= 2 it assumes ChenOpenRange (d+1), for curves (d = 1) no outside result."
+    lean: ReverseSquareKnapp.lem_uniform_diagonal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1 (patch, strong bound), Section 8. L^a to L^q on the finite scaling line (8.1), for compact elliptic patches. For n >= 3 it assumes ChenOpenRange n and TaoVargasVegaBilinear (n-1), for n = 2 no outside result."
+    lean: ReverseSquareKnapp.thm_knapp_patch_strong
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1 (entire cone, strong bound), Section 8. The same bound on the entire cone over the patch, with measure r^(n-2) dr d(sigma), 0 < r < infinity. The extension of a general g in L^a is the limit in measure of the extensions of its radial truncations; its existence is part of the statement. For n >= 3 it assumes ChenOpenRange n and TaoVargasVegaBilinear (n-1), for n = 2 no outside result."
+    lean: ReverseSquareKnapp.thm_knapp_cone_strong
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1 (patch, Lorentz bound), Section 8. L^(a,u) to L^(q,w) for 1 <= u <= w <= infinity, on the finite scaling line (8.1), for compact elliptic patches. For n >= 3 it assumes ChenOpenRange n and TaoVargasVegaBilinear (n-1), for n = 2 no outside result."
+    lean: ReverseSquareKnapp.thm_knapp_patch_lorentz
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1 (entire cone, Lorentz bound), Section 8. L^(a,u) to L^(q,w) for 1 <= u <= w <= infinity, on the finite scaling line (8.1), on the entire cone over the patch. The existence of the extension is part of the statement. For n >= 3 it assumes ChenOpenRange n and TaoVargasVegaBilinear (n-1), for n = 2 no outside result."
+    lean: ReverseSquareKnapp.thm_knapp_cone_lorentz
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1 (patch, necessity of u <= w), Section 8. For patches with nonempty relative interior, on the finite scaling line (8.1), for u, w >= 1. The bound is assumed for bounded measurable functions only. No outside input."
+    lean: ReverseSquareKnapp.thm_knapp_patch_necessary
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8.1 (entire cone, necessity of u <= w), Section 8. For patches with nonempty relative interior, on the finite scaling line (8.1), for u, w >= 1. The bound is assumed only for bounded measurable functions supported in 1 < r < 2. No outside input."
+    lean: ReverseSquareKnapp.thm_knapp_cone_necessary
+    module: RegistryChallenge
+    status: proved
+  - source: "Finite area of a patch (used in Theorem 8.1), Section 8. A compact elliptic patch has finite area. So the extension integrals over the patch, and over finite radial shells of the cone, converge absolutely for bounded measurable functions. The integral over the entire cone need not converge absolutely; for the data of the cone bounds in Theorem 8.1 the extension is the limit in measure of truncations."
+    lean: ReverseSquareKnapp.patch_area_lt_top
+    module: RegistryChallenge
+    status: proved
