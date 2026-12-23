@@ -1,0 +1,32 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "ReverseSquareKnapp.thm_full_range_bounded",
+    "ReverseSquareKnapp.thm_full_range_necessary",
+    "ReverseSquareKnapp.thm_periodic_estimate",
+    "ReverseSquareKnapp.thm_main_free",
+    "ReverseSquareKnapp.thm_main_sector",
+    "ReverseSquareKnapp.thm_main_cone",
+    "ReverseSquareKnapp.thm_main_surface",
+    "ReverseSquareKnapp.thm_main_free_two",
+    "ReverseSquareKnapp.thm_main_sector_two",
+    "ReverseSquareKnapp.thm_main_cone_two",
+    "ReverseSquareKnapp.thm_main_surface_two",
+    "ReverseSquareKnapp.patch_area_lt_top",
+    "ReverseSquareKnapp.lem_uniform_diagonal",
+    "ReverseSquareKnapp.thm_knapp_patch_strong",
+    "ReverseSquareKnapp.thm_knapp_cone_strong",
+    "ReverseSquareKnapp.thm_knapp_patch_lorentz",
+    "ReverseSquareKnapp.thm_knapp_cone_lorentz",
+    "ReverseSquareKnapp.thm_knapp_patch_necessary",
+    "ReverseSquareKnapp.thm_knapp_cone_necessary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
