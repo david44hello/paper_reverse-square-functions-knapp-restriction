@@ -7,7 +7,7 @@ public import ReverseSquareKnapp.Square.SectorFromFree
 public import ReverseSquareKnapp.Square.ConeFromSector
 public import ReverseSquareKnapp.Square.SurfaceFromSector
 
-/-! # Theorem 1.1 from the periodic estimate -/
+/-! # Theorem 1.2 from the periodic estimate -/
 
 @[expose] public section
 

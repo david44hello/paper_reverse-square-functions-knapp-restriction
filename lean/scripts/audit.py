@@ -4,6 +4,7 @@
 
 import argparse
 import csv
+import json
 import os
 from pathlib import Path
 import re
@@ -17,6 +18,8 @@ FORBIDDEN = re.compile(
     r"\b(?:sorry|admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
     r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
 )
+CHALLENGE = "RegistryChallenge.lean"
+OPEN_GOAL = re.compile(r"^  sorry$", re.MULTILINE)
 IDENT = r"[^\W\d][\w']*"
 NAME = re.compile(rf"{IDENT}(?:\.{IDENT})*")
 REPORT = re.compile(
@@ -27,6 +30,14 @@ REPORT = re.compile(
 
 def fail_walk(error):
     raise error
+
+
+def without_open_goals(source, expected):
+    """Remove the open goals of the challenge. There must be exactly one for each compared theorem."""
+    found = len(OPEN_GOAL.findall(source))
+    if found != expected:
+        raise ValueError(f"{CHALLENGE}: expected {expected} open goals, found {found}")
+    return OPEN_GOAL.sub("", source)
 
 
 def scan_sources():
@@ -40,6 +51,9 @@ def scan_sources():
             path = Path(folder) / filename
             rel = path.relative_to(ROOT).as_posix()
             source = path.read_text(encoding="utf-8")
+            if rel == CHALLENGE:
+                names = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))["theorem_names"]
+                source = without_open_goals(source, len(names))
             for match in FORBIDDEN.finditer(source):
                 line = source.count("\n", 0, match.start()) + 1
                 violations.append(f"{rel}:{line}: {match.group()}")

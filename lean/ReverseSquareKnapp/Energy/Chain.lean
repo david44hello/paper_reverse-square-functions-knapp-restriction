@@ -8,7 +8,7 @@ public import ReverseSquareKnapp.Energy.Middle
 public import ReverseSquareKnapp.Energy.Initial
 public import ReverseSquareKnapp.Energy.Final
 
-/-! # The estimate on one chart for normalized data: the chain of Section 6 -/
+/-! # The estimate on one chart for normalized data: the chain of Section 7 -/
 @[expose] public section
 
 namespace ReverseSquareKnapp

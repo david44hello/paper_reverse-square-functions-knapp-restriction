@@ -5,7 +5,7 @@ public import ReverseSquareKnapp.Energy.SymbolFourier
 public import ReverseSquareKnapp.Energy.Schur
 public import ReverseSquareKnapp.Energy.Kernel
 
-/-! # Proposition 3.2 (2): the averaged bound for double sums with a localized symbol -/
+/-! # Proposition 4.2 (2): the averaged bound for double sums with a localized symbol -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -517,7 +517,8 @@ theorem enorm_double_sum_le {d N : ℕ} (hN : d + 1 < N) {h δ K : ℝ} (hK : 0 
 
 /-- A double sum over frequencies whose coefficient is a symbol at the scale `δ` is bounded, after the
 average over translations and modulations, by the averaged square of the sum of the modes, with the
-factor `C A R^{2d} δ^{-(1-ρ)}`, for `h² ≤ δ ≤ 1`. The coefficients `B` are arbitrary. -/
+factor `C A R^{2d} δ^{-(1-ρ)}`, for `h² ≤ δ ≤ 1`, `0 < ρ < 1/4` and frequencies with
+`κ₁ ≤ h·height ≤ κ₂`. The coefficients `B` are arbitrary. -/
 theorem exists_averaging {d : ℕ} (hd : 1 ≤ d) {κ₁ κ₂ ρ : ℝ} (hκ₁ : 0 < κ₁) (hρ : 0 < ρ)
     (hρ' : ρ < 1 / 4) : ∃ (C : ℝ) (J : ℕ), 0 < C ∧ ∀ (h δ R A : ℝ) (T : PairVar d → ℝ)
       (v₀ : Space d) (Λ : Finset (Space (d + 1))) (B : Space (d + 1) → ℂ), 0 < h → h < 1 →

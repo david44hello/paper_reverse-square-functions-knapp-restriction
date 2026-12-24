@@ -43,7 +43,7 @@ namespace Defect
 
 /-! ### The columns as functions of `W` -/
 
-/-- The entries of the column (3.1) as functions of `W`. -/
+/-- The entries of the column (4.1) as functions of `W`. -/
 noncomputable def colFn (f : Space d → ℝ) (L : CSpace d → ℂ) (v : Space d) (μ : Fin (d + 2))
     (W : CSpace d) : ℂ :=
   (Fin.cons 1 (Fin.snoc (fun j => (W j + (gradient f v j : ℂ)) / 2)
@@ -157,7 +157,7 @@ lemma slopeRate_single_real (x : Slot (d + 2)) (μ : Fin (d + 2)) :
   ext j
   simp [slopeRate, tauOf, auxPart_single_real]
 
-/-- The divergence of the column (3.1). -/
+/-- The divergence of the column (4.1). -/
 lemma slotDiv_liftCol (hf : IsChart P f L) (v : Space d) {x : Slot (d + 2)}
     (hx : x ∈ Setup.domain P) :
     slotDiv (fun y μ => embK (liftCol f L v y μ)) x =

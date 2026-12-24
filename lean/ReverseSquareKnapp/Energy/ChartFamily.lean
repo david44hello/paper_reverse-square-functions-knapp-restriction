@@ -5,7 +5,7 @@ public import ReverseSquareKnapp.Energy.Chart
 public import ReverseSquareKnapp.Energy.ChartFamily.Class
 public import ReverseSquareKnapp.Energy.ChartFamily.Coef
 
-/-! # Section 2: charts for the rotated phases, with uniform constants -/
+/-! # Section 3: charts for the rotated phases, with uniform constants -/
 @[expose] public section
 
 namespace ReverseSquareKnapp

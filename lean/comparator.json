@@ -1,8 +1,10 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "ReverseSquareKnapp",
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
   "definition_names": [],
   "theorem_names": [
+    "ReverseSquareKnapp.thm_full_range_bounded",
+    "ReverseSquareKnapp.thm_full_range_necessary",
     "ReverseSquareKnapp.thm_periodic_estimate",
     "ReverseSquareKnapp.thm_main_free",
     "ReverseSquareKnapp.thm_main_sector",

@@ -3,6 +3,10 @@ module
 
 import ReverseSquareKnapp
 
+#check @ReverseSquareKnapp.thm_full_range_bounded
+#print axioms ReverseSquareKnapp.thm_full_range_bounded
+#check @ReverseSquareKnapp.thm_full_range_necessary
+#print axioms ReverseSquareKnapp.thm_full_range_necessary
 #check @ReverseSquareKnapp.thm_periodic_estimate
 #print axioms ReverseSquareKnapp.thm_periodic_estimate
 #check @ReverseSquareKnapp.thm_main_free

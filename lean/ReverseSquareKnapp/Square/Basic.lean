@@ -4,7 +4,7 @@ module
 public import ReverseSquareKnapp.Proofs.Prelude
 public import ReverseSquareKnapp.Defs.SquareFunction
 
-/-! # The estimates of Theorems 1.1 and 2.1 as propositions -/
+/-! # The estimates of Theorems 1.2 and 3.1 as propositions -/
 
 @[expose] public section
 

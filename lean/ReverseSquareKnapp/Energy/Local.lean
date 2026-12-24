@@ -8,7 +8,7 @@ public import ReverseSquareKnapp.Energy.Local.Slope
 public import ReverseSquareKnapp.Energy.Local.Integral
 public import ReverseSquareKnapp.Energy.Local.Error
 
-/-! # Section 2: from charts to one angular ball -/
+/-! # Section 3: from charts to one angular ball -/
 @[expose] public section
 
 namespace ReverseSquareKnapp

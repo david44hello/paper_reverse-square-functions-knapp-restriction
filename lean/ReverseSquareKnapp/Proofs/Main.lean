@@ -3,6 +3,7 @@ module
 
 public import ReverseSquareKnapp.Energy.Assembly
 public import ReverseSquareKnapp.Knapp.Assembly
+public import ReverseSquareKnapp.Knapp.FullRange
 public import ReverseSquareKnapp.Square.Assembly
 
-/-! # The proofs of the three theorems, collected -/
+/-! # The proofs of the theorems, collected -/

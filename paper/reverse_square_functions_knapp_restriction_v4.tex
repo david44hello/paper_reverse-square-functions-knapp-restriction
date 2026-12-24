@@ -1,0 +1,2051 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={Stein's (1979) Restriction Conjecture Proven in Its Last Open Case for Positively Curved Hypersurfaces},
+  pdfauthor={Dave Goel}
+}
+
+\definecolor{provednew}{HTML}{15803D}
+\definecolor{provedprior}{HTML}{059669}
+\definecolor{priorfill}{HTML}{D1FAE5}
+\definecolor{excluded}{HTML}{DC2626}
+\definecolor{excludedfill}{HTML}{FCA5A5}
+\definecolor{openedge}{HTML}{64748B}
+\definecolor{ink}{HTML}{111827}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title[Restriction and square functions for positively curved hypersurfaces]{Stein's (1979) Restriction Conjecture Proven in Its Last Open Case for Positively Curved Hypersurfaces}
+\author{Dave Goel}
+\subjclass[2020]{Primary 42B10; Secondary 42B25, 42B37, 35L05}
+\keywords{Fourier restriction conjecture, Fourier extension, scaling line, Lorentz spaces, reverse square function, smooth cones, positively curved hypersurfaces, quaternionic determinant energy}
+
+\begin{document}
+
+\raggedbottom
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25444071}{December 20, 2026, 08:42 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RDAQF.PZSTG}{mathpreprints.org/RDAQF.PZSTG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Stein's restriction conjecture predicts how strongly waves spread out when
+their frequencies lie on a curved surface. For compact hypersurfaces in $\mathbb R^n$ whose
+principal curvatures are all nonzero and of one sign, Chen proved
+every case except the borderline one, the scaling line, where caps of all sizes matter
+equally. There the bound was known for plane curves, spheres, ellipsoids and paraboloids, and otherwise only away from the
+critical exponent $\frac{2n}{n-1}$. We prove it on the whole line in every dimension and so complete the
+conjecture for these hypersurfaces. The same bound holds on the entire cone over the hypersurface.
+We also prove the critical reverse square function estimate, which bounds a sum of waves by a quantity that ignores all interference. Up to an arbitrarily small power loss, we prove it for the same hypersurfaces and for all smooth cones with this curvature condition transverse to the rays; this was known in low dimensions and for quadrics.\footnotemark[2]
+\end{abstract}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.2pt,itemsep=0.1pt,parsep=0pt,partopsep=0pt]
+\item \textbf{2026-12-20, 08:42 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25444071}{doi:10.5281/zenodo.25444071} (latest \href{https://doi.org/10.5281/zenodo.25444070}{25444070}) $\cdot$ \href{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v1}{GitHub v1} $\cdot$ \href{https://mathpreprints.org/RDAQF.PZSTG/mv1/}{MathPreprints}
+\item \textbf{2026-12-20, 11:59 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25448753}{doi:10.5281/zenodo.25448753} $\cdot$ \href{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 11:09 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25523307}{doi:10.5281/zenodo.25523307} $\cdot$ \href{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v3}{GitHub v3} $\cdot$ \href{https://hexagonmath.org/2612.05947}{Hexagon 2612.05947}
+\item \textbf{2026-12-24, 02:28 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25586143}{doi:10.5281/zenodo.25586143} $\cdot$ \href{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v4}{GitHub v4}
+\end{itemize}\vspace{-\baselineskip}}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v4/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000028&version=1} ). 8 of 19 checked statements (the bounds of Theorem~\ref{thm:main} at $r=2$ in four forms, the statements that $u\le w$ is necessary for patches with nonempty relative interior, the finite area of a patch, and the necessity half of Theorem~\ref{thm:stein}) are proved unconditionally, and 11 (covering Theorems~\ref{thm:stein}, \ref{thm:main}, \ref{thm:knapp} and~\ref{thm:periodic} and Lemma~\ref{lem:uniform-diagonal}) are proved from three cited results of other authors passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): \cite[Theorem~A.1]{OAI} (preprint) in Theorem~\ref{thm:periodic} and in Theorem~\ref{thm:main} for $r>2$, \cite[Theorem~1.6]{Chen} (preprint) in Lemma~\ref{lem:uniform-diagonal} and in the bounds of Theorems~\ref{thm:stein} and~\ref{thm:knapp} for $n\ge 3$, and \cite[Theorem~2.3]{TVV} (published in \emph{J.\ Amer.\ Math.\ Soc.}) in the bounds of Theorems~\ref{thm:stein} and~\ref{thm:knapp} for $n\ge 3$; for $n=2$, Theorems~\ref{thm:stein} and~\ref{thm:knapp} and Lemma~\ref{lem:uniform-diagonal} use no outside result. Propositions~\ref{prop:current} and~\ref{prop:averaging} and Lemma~\ref{lem:comparison} are proved in another form (for $n\ge 3$, the input bound in Proposition~\ref{prop:averaging}(1) is weaker by a factor $h^{-2\rho}$), and the cone slicing step is replaced. The maximal estimate \eqref{eq:plates}, which the paper derives from a cited theorem, is proved in Lean directly. See the guide in the Lean folder.}}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Two problems about curved surfaces}
+Let $\Sigma$ be a compact piece of a smooth hypersurface in $\mathbb R^n$,
+$n\ge2$, with area measure $\sigma$. The Fourier extension operator
+\[
+ E_\Sigma g(x)=\int_\Sigma e^{ix\cdot\omega}g(\omega)\,d\sigma(\omega),
+ \qquad x\in\mathbb R^n,
+\]
+superposes plane waves whose frequencies lie on $\Sigma$, and it is dual to the restriction of the Fourier transform to $\Sigma$. When $\Sigma$ is curved, the waves point in different directions and drift apart, so $E_\Sigma g$ is smaller at infinity than one would expect from the size of $g$ alone; Stein's restriction conjecture \cite{Stein} predicts how much smaller. We call
+$\Sigma$ \emph{elliptic}, or positively curved, if its second fundamental
+form is definite at every point. This means that all $n-1$ principal
+curvatures are nonzero and have the same sign. For elliptic $\Sigma$ the
+conjecture states that
+\begin{equation}\label{eq:stein}
+ \|E_\Sigma g\|_{L^q(\mathbb R^n)}\le C\|g\|_{L^a(\Sigma)}
+ \qquad\text{if}\quad q>\frac{2n}{n-1}
+ \quad\text{and}\quad q\ge\frac{n+1}{n-1}\,a',
+\end{equation}
+where $1/a+1/a'=1$. Neither condition can be relaxed: the first one comes from the decay rate $|x|^{-(n-1)/2}$ of the extension of a smooth density, and the second one, known as the Knapp condition, from the indicator function of a small cap.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=13cm,y=9.4cm,font=\small]
+\foreach \shift/\panel in {0/1,-5.35/2}{
+\begin{scope}[yshift=\shift cm]
+ \fill[excludedfill,opacity=.55] (0,0) rectangle (1,0.42);
+ \fill[priorfill] (0,0) -- (1,0) -- (1/3,1/3) -- (0,1/3) -- cycle;
+ \draw[excluded,dashed,thick] (0,1/3) -- (1/3,1/3);
+ \draw[ink,->] (0,0) -- (1.03,0) node[right] {$\frac1a$};
+ \draw[ink,->] (0,0) -- (0,0.455) node[above] {$\frac1q$};
+ \draw[ink] (1/3,-0.004) -- (1/3,0.004) node[below=3pt] {$\frac13$};
+ \draw[ink] (1,-0.004) -- (1,0.004) node[below=3pt] {$1$};
+ \draw[ink] (-0.003,1/3) -- (0.003,1/3) node[left=3pt] {$\frac13$};
+ \node[provedprior!75!black] at (0.235,0.15) {bounded};
+ \node[excluded!80!black] at (0.165,0.377) {no bound possible};
+ \ifnum\panel=1
+  \draw[provedprior,very thick] (1,0) -- (5/13,4/13);
+  \draw[openedge,line width=2.2pt,dash pattern=on 3pt off 2pt] (5/13,4/13) -- (1/3,1/3);
+ \else
+  \draw[provedprior,very thick] (1,0) -- (5/13,4/13);
+  \draw[provednew,line width=2.6pt] (5/13,4/13) -- (1/3,1/3);
+ \fi
+ \draw[ink,fill=white] (1/3,1/3) circle[radius=1.8pt];
+ \draw[ink!70] (0.300,0.285) rectangle (0.415,0.350);
+ \draw[ink!50] (0.415,0.350) -- (0.628,0.415);
+ \draw[ink!50] (0.415,0.317) -- (0.628,0.311);
+ \begin{scope}
+  \clip (0.628,0.207) rectangle (0.996,0.415);
+  \fill[white] (0.628,0.207) rectangle (0.996,0.415);
+  \fill[excludedfill,opacity=.55] (0.628,0.207) rectangle (0.996,0.415);
+  \begin{scope}[shift={(0.628,0.207)},scale=3.2,shift={(-0.300,-0.285)}]
+   \fill[priorfill] (0.25,0.25) -- (0.5,0.25) -- (1/3,1/3) -- (0.25,1/3) -- cycle;
+   \draw[excluded,dashed,thick] (0.25,1/3) -- (1/3,1/3);
+   \ifnum\panel=1
+    \draw[provedprior,very thick] (0.5,0.25) -- (5/13,4/13);
+    \draw[openedge,line width=2.6pt,dash pattern=on 5pt off 3pt] (5/13,4/13) -- (1/3,1/3);
+   \else
+    \draw[provedprior,very thick] (0.5,0.25) -- (5/13,4/13);
+    \draw[provednew,line width=3.4pt] (5/13,4/13) -- (1/3,1/3);
+   \fi
+  \end{scope}
+ \end{scope}
+ \draw[ink!70] (0.628,0.207) rectangle (0.996,0.415);
+ \draw[ink,fill=white] ({0.628+3.2*(1/3-0.300)},{0.207+3.2*(1/3-0.285)}) circle[radius=2.2pt];
+\end{scope}}
+\node[openedge!70!black,anchor=west,font=\footnotesize] at (0.831,0.367) {open part (?)};
+\node[provedprior!50!black,anchor=west,font=\footnotesize] at (0.735,0.165) {scaling line, $q>13/4$};
+\draw[provedprior!50!black,->] (0.735,0.163) -- (0.698,0.153);
+\node[anchor=west,font=\small\bfseries] at (0.02,0.452) {(a) Previously known};
+\begin{scope}[yshift=-5.35cm]
+\node[provednew,anchor=west,font=\footnotesize\bfseries] at (0.831,0.367) {new};
+\node[provedprior!50!black,anchor=west,font=\footnotesize] at (0.735,0.165) {scaling line, all $q>3$};
+\draw[provedprior!50!black,->] (0.735,0.163) -- (0.698,0.153);
+\node[anchor=west,font=\small\bfseries] at (0.02,0.452) {(b) After this paper};
+\end{scope}
+\end{tikzpicture}
+\caption{Extension from an arbitrary compact elliptic surface
+$\Sigma\subset\mathbb R^3$, with the critical corner $a=q=3$ magnified. A point
+$(\frac1a,\frac1q)$ is green if $E_\Sigma$ maps $L^a(\Sigma)$ to
+$L^q(\mathbb R^3)$ and red if it does not. (a) The open green region is due to \cite{OAIthree}, by interpolation, and to Chen \cite{Chen}. On its slanted edge, the scaling line
+$q=2a'$ with $\frac1a+\frac1{a'}=1$, the bound was proved for $q>13/4$ by Kim \cite{Kim}. (b) The bold part of the edge is new. By
+Theorem~\ref{thm:stein} the whole edge belongs to the range, up to but not including the
+corner. In $\mathbb R^n$ the corner is $a=q=\frac{2n}{n-1}$.}
+\label{fig:range}
+\end{figure}
+
+The restriction conjecture is one of the central problems of harmonic
+analysis, see the lectures of Tao \cite{TaoLectures}. It would follow
+from the Bochner--Riesz conjecture \cite{TaoBR}, and it is closely tied to
+the Kakeya problem on sets that contain a unit segment in every direction.
+In the plane it is a classical theorem, including the case of
+equality in the second condition \cite{Fefferman,Hormander,Sjolin,Zygmund}. In higher dimensions the
+Stein--Tomas theorem \cite{SteinBook,Tomas} gives \eqref{eq:stein} for
+$a\le2$, and many authors enlarged this range by bilinear, multilinear and
+polynomial methods \cite{BourgainGuth,Guth,TaoBilinear,TVV}. The interior
+of the full range was reached only recently. OpenAI manuscripts
+treat the sphere and the compact paraboloid \cite{OAI,OAIsphere} and the diagonal case $a=q$ for elliptic
+surfaces in $\mathbb R^3$ \cite{OAIthree}, which gives the interior of the range for these surfaces by interpolation. Chen \cite{Chen}
+then proved \eqref{eq:stein} for every compact elliptic hypersurface in every dimension,
+as long as the second inequality is strict. The argument there does
+not give the case of equality \cite[Remark 7.16]{Chen}. We refer to that case,
+\[
+ q=\frac{n+1}{n-1}\,a',\qquad \frac{2n}{n-1}<q<\infty,
+\]
+as the \emph{scaling line}. Here a small cap of any size is a borderline
+example, so no scale is negligible. On this line the Stein--Tomas theorem covers $a\le2$. By the bilinear
+method, Tao \cite{TaoBilinear} reached $q>\frac{2(n+2)}n$ for all elliptic hypersurfaces. In higher dimensions later diagonal estimates give slightly smaller $q$ in the same way for paraboloids \cite[Proposition 5.2]{LRS}, and they should do so in general \cite[Section 6]{Bruce}. For elliptic surfaces in $\mathbb R^3$ and $q>13/4$,
+Shayya \cite{Shayya} proved the bounds above the line and Kim \cite{Kim} those on the line. Recent estimates of Wang and Wu \cite{WangWu} concern the
+interior of the range for the same surfaces, and with the bilinear method they should give the line for $q>16/5$.
+For the sphere the whole scaling line was settled by
+Chung \cite{Chung}. This also covers ellipsoids and compact paraboloids, by affine changes of variables and a limit.
+
+\begin{table}[t]
+\centering
+\caption{The two critical estimates and the surfaces for which they are known.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Estimate & Surface & Source\\
+\midrule
+Extension on the & curves in $\mathbb R^2$ & \cite{Hormander,Sjolin,Zygmund}\\
+scaling line & all elliptic hypersurfaces, $a\le2$ & \cite{SteinBook,Tomas}\\
+ & all elliptic hypersurfaces, $q>2(n+2)/n$ & \cite{TaoBilinear}\\
+ & elliptic surfaces in $\mathbb R^3$, $q>13/4$ & \cite{Kim}, after \cite{Shayya}\\
+ & spheres, and so ellipsoids and paraboloids, $n\ge3$ & \cite{Chung}\\
+ & cones over convex curves in $\mathbb R^2$ & \cite{Hickman}\\
+ & round cones, compact or entire & \cite{Barcelo,Chung,Nicola,Wolff}\\
+ & \textbf{all elliptic hypersurfaces and their entire cones} & \textbf{Theorem~\ref{thm:knapp}}\\
+\midrule
+Reverse square function & curves in $\mathbb R^2$ ($n=2$) & \cite{FeffermanNote}\\
+at $r=2n/(n-1)$ & cones in $\mathbb R^3$ ($n=2$) & \cite{GLMX,GWZ}\\
+ & elliptic surfaces in $\mathbb R^3$ ($n=3$) & \cite{TemurThree}\\
+ & round cones and elliptic quadrics, all $n$ & \cite{Temur}\\
+ & \textbf{all cones with definite transverse curvature} & \textbf{Theorem~\ref{thm:main}(b)}\\
+ & \textbf{all elliptic hypersurfaces} & \textbf{Theorem~\ref{thm:main}(c)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second problem concerns sums of waves from different directions. Take functions $f_\theta$ whose Fourier transforms are supported in small separate caps $\theta$ of a curved surface, and ask how large $\sum_\theta f_\theta$ can be in comparison with the square function $(\sum_\theta|f_\theta|^2)^{1/2}$, which ignores all interference. If the surface is known up to an error $h$, then a cap of diameter $\sqrt h$ is flat up to this error, and for such caps we ask for a reverse square function estimate of the form
+\begin{equation}\label{eq:rsf-intro}
+ \Big\|\sum_\theta f_\theta\Big\|_{r}
+ \le C_\gamma h^{-\gamma}
+ \Big\|\Big(\sum_\theta|f_\theta|^2\Big)^{1/2}\Big\|_{r}
+ \qquad\text{for every }\gamma>0 .
+\end{equation}
+For elliptic hypersurfaces in $\mathbb R^n$ and for cones over them in
+$\mathbb R^{n+1}$, a wave that focuses at one point shows that $r$ cannot
+exceed $\frac{2n}{n-1}$. Carbery \cite{Carbery} showed that a strong form of the critical estimate
+would give sharp bounds for the
+restriction, Bochner--Riesz and Kakeya problems. For cones in $\mathbb R^3$
+the critical estimate is a theorem of Guth, Wang and Zhang \cite{GWZ}, and
+Gao, Liu, Miao and Xi \cite{GLMX} extended it to variable coefficients.
+In higher dimensions Temur deduced it from \cite{OAI} for round
+cones and elliptic quadrics \cite{Temur}, and from earlier OpenAI manuscripts, among them \cite{OAIthree}, for
+elliptic surfaces in $\mathbb R^3$ \cite{TemurThree}. Square functions of this kind are also a classical
+route to cone multipliers, and the cone multiplier problem for round cones
+is settled in \cite{GoelCone}.
+
+\subsection{Results}
+Our first theorem is the restriction conjecture for elliptic
+hypersurfaces.
+
+\begin{theorem}[Stein's conjecture for elliptic hypersurfaces]\label{thm:stein}
+Let $\Sigma$ be a compact patch of a smooth hypersurface in $\mathbb R^n$,
+$n\ge2$, with definite second fundamental form, and let $1\le a,q\le\infty$. If
+\[
+ q>\frac{2n}{n-1}\qquad\text{and}\qquad q\ge\frac{n+1}{n-1}\,a',
+\]
+then $E_\Sigma$ is bounded from $L^a(\Sigma)$ to $L^q(\mathbb R^n)$. If
+$\Sigma$ has nonempty relative interior, then $E_\Sigma$ is not bounded for
+any other pair $(a,q)$.
+\end{theorem}
+
+What is new is the scaling line, that is, the case of equality with $q<\infty$, outside the special
+cases listed in Table~\ref{tab:known}. All other
+cases with $q<\infty$ follow from this line by H\"older's inequality, since $\Sigma$ has finite area.
+Figure~\ref{fig:range} shows the case $n=3$. For $n\ge3$ the proof rests on Chen's theorem for the open range \cite[Theorem 1.6]{Chen} and on a bilinear
+estimate of Tao, Vargas and Vega \cite[Theorem 2.3]{TVV}.
+
+Theorem~\ref{thm:knapp}
+gives more on the scaling line. The same bound holds on the entire
+cone over $\Sigma$, from its vertex to infinity. For $n=2$ this was proved by Hickman \cite{Hickman}, and for round cones by Barcel\'o \cite{Barcelo} in $\mathbb R^3$, by Wolff
+\cite{Wolff} in $\mathbb R^4$, at least for compact pieces, and in all dimensions by the slicing theorem of Nicola \cite{Nicola} together with \cite{Chung}.
+Both for $\Sigma$ and for its cone, the
+Lorentz estimate $L^{a,u}\to L^{q,w}$ holds for $1\le u\le w\le\infty$.
+When the patch has nonempty relative interior, $u\le w$ is also necessary among all indices $u,w\ge1$.
+
+Our second theorem is about the square function. Fix $n\ge2$ and put
+\[
+ d=n-1,\qquad p=\frac{2n}{d},\qquad 0<h<1 .
+\]
+Let $\varphi$ be a real smooth function, positively homogeneous of degree
+one, on an open cone in $\mathbb R^n$, and suppose that $D^2\varphi(\xi)$ is
+positive definite on $\xi^\perp$. The graph $\lambda=-\varphi(\xi)$ is then
+a cone in $\mathbb R^{n+1}$ that is curved in all directions
+transverse to its rays, and the example $\varphi(\xi)=|\xi|$ gives the light
+cone. We write $U(t)=\exp(-it\varphi(D))$, $D=-i\nabla$, for the associated
+wave group. On a fixed compact angular patch we take directions
+$\omega_\theta$ separated by $c\sqrt h$. Constants in support
+conditions can be any fixed positive constants. The implied constants below may depend
+on them, on $\gamma$, $r$, $\varphi$ and the patch, but never on $h$ or on
+the functions.
+
+\begin{theorem}[Critical reverse square functions]\label{thm:main}
+Let $2\le r\le p$ and $\gamma>0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \textup{Free waves.} If each $f_\theta$ is a Schwartz function on $\mathbb R^n$
+with Fourier support where $h|\xi|\asymp1$ and
+$|\xi/|\xi|-\omega_\theta|\le C\sqrt h$, then
+\[
+ \Big\|\sum_\theta U(t)f_\theta\Big\|_{L^r(\mathbb R^n\times[-1,1])}
+ \lesssim_\gamma h^{-\gamma}
+ \Big\|\Big(\sum_\theta|f_\theta|^2\Big)^{1/2}\Big\|_{L^r(\mathbb R^n)} .
+\]
+\item \textup{Cones.} If each $g_\theta$ is a Schwartz function on $\mathbb R^{n+1}$ whose
+Fourier transform is supported where $\xi$ satisfies the conditions in
+\textup{(a)} and $|\lambda+\varphi(\xi)|\le C$, then
+\[
+ \Big\|\sum_\theta g_\theta\Big\|_{L^r(\mathbb R^{n+1})}
+ \lesssim_\gamma h^{-\gamma}
+ \Big\|\Big(\sum_\theta|g_\theta|^2\Big)^{1/2}\Big\|_{L^r(\mathbb R^{n+1})} .
+\]
+\item \textup{Hypersurfaces.} The estimate in \textup{(b)}, with $\mathbb R^n$ in
+place of $\mathbb R^{n+1}$, also holds on a fixed compact smooth hypersurface
+patch in $\mathbb R^n$ with definite second fundamental form, for Schwartz
+functions with Fourier supports in caps of tangential diameter $C\sqrt h$ and normal
+thickness $Ch$ with $c\sqrt h$-separated centers.
+\end{enumerate}
+At $r=2$ all three bounds hold without loss.
+\end{theorem}
+
+Part (b) is stated at frequencies of size $1/h$; if we dilate by $h$, it concerns a cone of constant radial length and its neighborhood of thickness $O(h)$. Part (a) bounds the $L^r$ norm of the wave over the whole time interval $[-1,1]$ by the initial data alone. For the light cone and $r=p$, (a) follows from \cite[Lemmas 12, 14 and 15]{Temur}. For general phases it is new in every dimension $n\ge3$, and so is (b). Part (c)
+is new for general hypersurfaces in dimension $n\ge4$. For $n=2$ the estimates in (b) and (c) are known, see Table~\ref{tab:known}, and (a) follows from them by a maximal estimate of Mockenhaupt, Seeger and Sogge \cite{MSS}, see \cite[Section 8]{GLMX}.
+
+
+
+\subsection{Ideas of the proofs}
+The two theorems have independent proofs.
+
+\smallskip\noindent\emph{The scaling line.}
+Because caps of all sizes contribute equally on the scaling line, we need a gain that can be summed over scales. We find it with the bilinear method of Tao, Vargas and Vega \cite{TVV}: the product of the extensions from two separated caps satisfies a better estimate than the square of a single extension, and so the sum over scales converges. Kim \cite{Kim} used this method to move from the interior of the range to the scaling line for elliptic surfaces in $\mathbb R^3$ with $q>13/4$, and Chung \cite{Chung} did the same for the sphere.
+
+For this method we need interior estimates that hold \emph{uniformly} for all the surfaces that arise when small caps are enlarged to unit size. Chen's theorem is stated for one surface at a time, with a constant that depends on this surface; rather than track the constants through its proof, we deduce the uniform bound from the theorem itself by a gluing argument (Lemma~\ref{lem:uniform-diagonal}, our new step). If the norms were unbounded along a sequence of enlarged caps, we could place scaled copies of these caps side by side on one smooth elliptic hypersurface, and this single surface would contradict Chen's theorem. For the entire cone we then use the slicing argument of Nicola \cite{Nicola}, as Chen does for truncated cones and the open range \cite[Corollary 1.7]{Chen}.
+
+\smallskip\noindent\emph{Square functions.}
+We outline this proof in Section~\ref{sec:setup}. Its starting point is the determinant energy introduced in \cite{OAI} for the light cone. Given a wave, one builds a positive matrix field, the current, and solves a quaternionic Monge--Amp\`ere equation whose right side is the density of the wave, so that the energy of the solution controls the $L^p$ norm of the wave. Temur \cite{Temur} obtained the reverse square function estimate on round cones by comparing the energy of the whole sum with the energy that belongs to the sum of the densities of the separate caps. While the current is exactly divergence free for the light cone, general phases bring in divergence errors, which Chen \cite{Chen} controlled for the energy of one coherent wave.
+
+We have to control both energies at once, each relative to its own density, and here cancellation gets in the way: the errors are small compared with the individual waves, but not necessarily compared with their sum at points where the waves nearly cancel. We therefore average the density over angular modulations of the wave with a positive weight (Proposition~\ref{prop:averaging}). With the right weight this averaged density dominates the errors even where the waves cancel, and it still contains the original wave as an atom. Two elementary tests in Section~\ref{sec:drift} then connect the energies at a fixed auxiliary height to the initial data on one side and to the wave on a time interval on the other. Since only a few caps interact at the fixed height, comparing the two energies there is a matter of counting.
+
+\subsection{Organization}
+Section~\ref{sec:boundary} contains the proofs of the extension results and can be read on its own. For square functions we outline the route in Section~\ref{sec:setup}, prove the periodic estimate in Sections~\ref{sec:current} to~\ref{sec:compare}, and pass to cones, hypersurfaces and lower exponents in Section~\ref{sec:transfer}. In Section~\ref{sec:discussion} we explain why
+definite curvature is needed and list open problems. The longer verifications are in the appendices.
+
+\section{The scaling line for elliptic hypersurfaces}
+\label{sec:boundary}
+
+Let $n\ge2$, $d=n-1$ and $p_c=2n/d$, which is the exponent $p$ of Theorem~\ref{thm:main}, and let $\Sigma$ be a compact
+patch of a smooth hypersurface in $\mathbb R^n$ with definite second
+fundamental form. As in the introduction we write $E_\Sigma g(x)=\int_\Sigma e^{ix\cdot\omega}
+g(\omega)\,d\sigma(\omega)$, where $\sigma$ is area measure. Our main result on
+extension is the following.
+
+\begin{theorem}\label{thm:knapp}
+Let
+\begin{equation}\label{eq:knapp}
+ p_c<q<\infty,\qquad \frac1a=1-\frac{d+2}{dq}.
+\end{equation}
+Then $E_\Sigma:L^a\to L^q$ is bounded. The same assertion holds on the
+entire cone parametrized by $(r\omega,r)$, $0<r<\infty$,
+$\omega\in\Sigma$, with measure $r^{n-2}\,dr\,d\sigma(\omega)$.
+In both cases the Lorentz bound $L^{a,u}\to L^{q,w}$ holds for
+$1\le u\le w\le\infty$. If the patch has nonempty relative interior
+and $u,w\in[1,\infty]$, then $u\le w$ is also necessary.
+\end{theorem}
+
+The second relation in \eqref{eq:knapp} says that $q=\frac{d+2}{d}a'=\frac{n+1}{n-1}a'$. For later use
+we note that $1<a<q$ on this line, since $1/a>1/q$ is the same as $q>p_c$.
+We proceed in three steps. First we prove the diagonal estimates $L^s\to L^s$, $s>p_c$, uniformly for all enlarged caps, and this is our main task. For the sphere the uniform bound is due to \cite{Chung}, whereas for general surfaces and $n\ge3$ it was known only for part of the range of $s$, and the full range is new. Once we have it, we sum over the sizes of caps with the bilinear method of Tao, Vargas and Vega \cite[Theorem 2.2]{TVV}, and then we pass to the cone by slicing and test the Lorentz indices on caps of many different sizes.
+
+\subsection{A uniform estimate for enlarged caps}
+
+We use finitely many affine charts and absorb the smooth surface densities into the data. After we shrink and normalize one of these charts, it is the graph of a function $\psi$ on a neighborhood of a unit cube in $\mathbb R^d$. We may also assume that $\psi$ is smooth on a sufficiently large fixed enlargement of the cube and that its Hessian there is as close to $I$ as required in \cite[Section 2]{TVV}. If we enlarge the cap of radius $r$ about the
+point over $z$ to unit size, we obtain the graph of
+\[
+ \psi_{z,r}(v)
+ =r^{-2}\big(\psi(z+rv)-\psi(z)-r\nabla\psi(z)\cdot v\big),
+ \qquad 0<r\le1 .
+\]
+Here $z$ is a point of the closed cube and $v$ lies in a fixed closed ball $D$ about the origin, which is large enough
+for the pairs of cubes below. For a smooth function $\phi$ on a neighborhood of a compact set $K\subset\mathbb R^d$ let
+\[
+ E_{\phi,K}g(x',x_n)=\int_K e^{i(x'\cdot v+x_n\phi(v))}g(v)\,dv
+\]
+be the extension operator of its graph over $K$, and write $E_{z,r}$ for $E_{\psi_{z,r},D}$.
+
+\begin{lemma}\label{lem:uniform-diagonal}
+For every $s>p_c$, the operators $E_{z,r}:L^s(D)\to L^s(\mathbb R^n)$
+are uniformly bounded.
+\end{lemma}
+
+\begin{proof}
+Let $N_K(\phi)$ be the norm of $E_{\phi,K}$ from $L^s(K)$ to
+$L^s(\mathbb R^n)$. We use Chen's theorem \cite[Theorem 1.6]{Chen} with both exponents equal to $s$. Its
+condition $s>\frac{n+1}{n-1}s'$ is the same as $s>p_c$. Since the area density of a graph is smooth and
+bounded above and below, the theorem gives
+\begin{equation}\label{eq:chen-graph}
+ N_K(\phi)<\infty\quad\text{whenever }D^2\phi>0\text{ on a neighborhood of the compact set }K .
+\end{equation}
+The bound depends on $\phi$ and $K$, and our task is to make it uniform.
+
+\emph{Scaling.} Suppose that $p_0+\rho D\subset K$ with $0<\rho\le1$, and that
+\[
+ \Psi(p_0+\rho v)=\rho^2\phi(v)+(\text{affine function of }v)
+ \qquad(v\in D).
+\]
+For $g\in L^s(D)$ we put $G(p_0+\rho v)=g(v)$ and $G=0$ elsewhere on $K$. When we substitute $w=p_0+\rho v$ in
+$E_{\Psi,K}G$, we obtain $\rho^dE_{\phi,D}g$, up to a factor of modulus one
+and a linear change of the variables $(x',x_n)$ with determinant $\rho^{d+2}$. Therefore
+\[
+ \|E_{\Psi,K}G\|_s=\rho^{d-(d+2)/s}\|E_{\phi,D}g\|_s,\qquad
+ \|G\|_s=\rho^{d/s}\|g\|_s .
+\]
+Since $s>p_c$, the exponent $d-2(d+1)/s$ lies in $(0,d)$, and we conclude that
+\begin{equation}\label{eq:norm-scaling}
+ N_D(\phi)\le\rho^{-(d-2(d+1)/s)}N_K(\Psi)\le\rho^{-d}N_K(\Psi).
+\end{equation}
+
+\emph{Large caps.} We apply \eqref{eq:norm-scaling} with $\Psi=\psi$, $p_0=z$,
+$\rho=r$ and $\phi=\psi_{z,r}$, where $K$ is a compact set that contains all $z+D$. By
+\eqref{eq:chen-graph}, for every $\delta>0$ the norms $N_D(\psi_{z,r})$ are uniformly
+bounded for all $z$ in the cube and $\delta\le r\le1$.
+
+\emph{Small caps.} Suppose that the lemma is false. By the previous step there are then
+points $z_j$ and radii $r_j\to0$ with $N_D(\psi_{z_j,r_j})\to\infty$. We pass to a
+subsequence with $z_j\to z_0$ and put $Q(v)=\frac12v^tD^2\psi(z_0)v$. By Taylor's formula
+$\psi_{z_j,r_j}\to Q$ in $C^m(2D)$ for every $m$. Passing to a further subsequence, which we
+number by $k\ge1$ and denote by $\psi_k$, we may assume that
+\begin{equation}\label{eq:bad-sequence}
+ N_D(\psi_k)\ge k\,2^{kd},\qquad
+ \|\psi_k-Q\|_{C^{k+2}(2D)}\le\tau\,2^{-k^2},
+\end{equation}
+where the constant $\tau>0$ will be chosen in a moment.
+
+We now glue scaled copies of the graphs of all the $\psi_k$ into a single graph, as in Figure~\ref{fig:gluing}. Let $\varrho$ be the radius of $D$,
+let $e$ be a unit vector in $\mathbb R^d$, and put $p_k=2^{-k}\cdot8\varrho e$. The balls $p_k+2^{-k}\cdot2D$ are pairwise
+disjoint, because the centers of two consecutive balls have distance
+$4\varrho2^{-k}$ and the sum of their radii is $3\varrho2^{-k}$. Let $\chi$ be a
+smooth function supported in $2D$ with $\chi=1$ on $D$, and define
+\[
+ \Psi(w)=Q(w)+\sum_{k\ge1}4^{-k}F_k\big(2^k(w-p_k)\big),\qquad
+ F_k=\chi\,(\psi_k-Q).
+\]
+The derivatives of order $m$ of the $k$th term are at most $C_m2^{(m-2)k}\|\psi_k-Q\|_{C^m(2D)}$. For $k\ge m$ this is at most
+$C_m\tau2^{mk-k^2}$ by \eqref{eq:bad-sequence}. The derivatives of each order are therefore uniformly summable, and $\Psi$ is smooth on $\mathbb R^d$.
+The supports are disjoint, so the Hessian of the sum is at most $C\tau$. We
+choose $\tau$ so small that $D^2\Psi\ge\frac12D^2\psi(z_0)>0$ everywhere. If $v\in D$, then
+$\chi(v)=1$, and since $Q$ is quadratic,
+\[
+ \Psi(p_k+2^{-k}v)=Q(p_k+2^{-k}v)+4^{-k}\big(\psi_k(v)-Q(v)\big)
+ =4^{-k}\psi_k(v)+(\text{affine function of }v).
+\]
+Thus the graph of $\Psi$ contains a scaled copy of the graph of every $\psi_k$.
+
+Let $K$ be the closed ball of radius $9\varrho$ about the origin. It contains all the sets $p_k+2^{-k}D$, and
+$N_K(\Psi)<\infty$ by \eqref{eq:chen-graph}. But \eqref{eq:norm-scaling} with $\rho=2^{-k}$ gives
+$N_D(\psi_k)\le2^{kd}N_K(\Psi)$, and together with \eqref{eq:bad-sequence} this means that
+$k\le N_K(\Psi)$ for every $k$. This is a contradiction.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=0.95cm,font=\small]
+\draw[ink,->] (-0.25,0) -- (9.1,0) node[right] {$w$};
+\draw[openedge,thick,domain=0:8.9,samples=60] plot (\x,{0.036*\x*\x+0.25});
+\foreach \cc/\rr/\kk in {8/0.8/1,4/0.4/2,2/0.2/3,1/0.1/4,0.5/0.05/5}{
+ \draw[provednew,line width=2.6pt,domain={\cc-\rr}:{\cc+\rr},samples=12] plot (\x,{0.036*\x*\x+0.25});
+ \draw[provednew,line width=1.6pt] ({\cc-\rr},0) -- ({\cc+\rr},0);
+}
+\fill[ink] (0,0) circle[radius=1.3pt] node[below=2pt] {$0$};
+\node[below=2pt] at (8,0) {$p_1$};
+\node[below=2pt] at (4,0) {$p_2$};
+\node[below=2pt] at (2,0) {$p_3$};
+\node[below=2pt] at (1,0) {$p_4$};
+\node[provednew,anchor=east] at (7.05,2.55) {scaled copy of the graph of $\psi_1$};
+\draw[provednew,->] (7.08,2.55) -- (7.72,2.48);
+\node[provednew,anchor=east] at (3.35,1.5) {copy of $\psi_2$};
+\draw[provednew,->] (3.38,1.42) -- (3.85,0.92);
+\node[openedge!80!black,anchor=west] at (4.75,0.72) {the quadratic form $Q$ in between};
+\end{tikzpicture}
+\caption{The gluing argument for Lemma~\ref{lem:uniform-diagonal}, in the case $d=1$. If the enlarged caps $\psi_1,\psi_2,\dots$ had unbounded
+norms, then scaled copies of a suitable subsequence would fit on one smooth elliptic graph, and the norm of this single graph would be infinite.}
+\label{fig:gluing}
+\end{figure}
+
+\subsection{Transversality and summation}
+
+We write $y=2/q$ and $x_K(y)=1-(d+2)y/(2d)$, so that $1/a=x_K(2/q)$ on the scaling line. For
+separated subcubes of fixed size and separation in the rescaled coordinates we claim the
+uniform bilinear bound
+\begin{equation}\label{eq:bilinear}
+ \|E_{z,r}g\,E_{z,r}\widetilde g\|_{q/2}
+       \lesssim \|g\|_{1/x}\|\widetilde g\|_{1/x}
+       \qquad\text{for some }x>x_K(y),
+\end{equation}
+where $g$ and $\widetilde g$ are supported in the two subcubes. The difference $x-x_K(y)$ is the gain; without separation only $x\le x_K(y)$ is possible.
+
+We obtain \eqref{eq:bilinear} by interpolation, see Figure~\ref{fig:interpolation}.
+By \cite[Theorem 2.3]{TVV}, the point
+\[
+ (x,y)=\Big(\frac{3n-2}{4n},\frac12\Big)
+\]
+is available. Its excess $x-x_K(y)$ is $\frac1{2n(n-1)}$.
+The normalized phases satisfy the ellipticity and the fixed finite derivative bounds of that theorem. If needed, we first dilate the parameter domain by a fixed factor and divide the translated phase by the square of this factor, which preserves the normalization of the Hessian.
+For $0<y<1/2$ we interpolate this point with
+the trivial point $(1,0)$, whose excess is zero. For $1/2<y<d/(d+1)$ we interpolate it with
+the point $(z_1/2,z_1)$, where $y<z_1<d/(d+1)$. This point comes from
+Lemma~\ref{lem:uniform-diagonal} with $s=2/z_1$ and H\"older's inequality. As $z_1$ approaches
+$d/(d+1)=2/p_c$, it comes arbitrarily close to the line $x=x_K(y)$, while
+the weight of the first point stays positive. For $y=1/2$ we use the first point itself. When $n=2$ only
+$y<1/2$ occurs, since $p_c=4$. This proves \eqref{eq:bilinear}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=10.5cm,y=5.5cm,font=\small]
+\fill[priorfill] (0.2,0) -- (1,0) -- (1/3,2/3) -- (0.2,2/3) -- cycle;
+\fill[provednew!35] (1,0) -- (7/12,1/2) -- (1/3,2/3) -- cycle;
+\draw[excluded,dashed,thick] (0.2,2/3) -- (1/3,2/3);
+\draw[ink,->] (0.2,0) -- (1.09,0) node[right] {$x=\frac1a$};
+\draw[ink,->] (0.2,0) -- (0.2,0.755) node[above] {$y=\frac2q$};
+\draw[provedprior,very thick] (1,0) -- (1/3,2/3);
+\draw[provednew,thick] (1,0) -- (7/12,1/2) -- (0.32,0.64);
+\draw[ink,<->] (0.70,0.30) -- (0.75,0.30);
+\node[ink,anchor=west,font=\footnotesize] at (0.755,0.32) {gain $x-x_K(y)$};
+\fill[provednew] (7/12,1/2) circle[radius=2.2pt] node[above right=1pt] {$\big(\frac7{12},\frac12\big)$ for separated caps};
+\fill[provedprior] (1,0) circle[radius=2.2pt] node[above right=1pt] {$(1,0)$};
+\fill[provedprior] (0.32,0.64) circle[radius=2.2pt] node[below=3pt,provedprior!50!black] {$\big(\frac{z_1}2,z_1\big)$};
+\draw[ink,fill=white] (1/3,2/3) circle[radius=2pt] node[above right=1pt] {critical corner};
+\node[provedprior!50!black] at (0.43,0.2) {bounds for all pairs of caps};
+\node[provedprior!50!black,rotate=-27.6,font=\footnotesize] at (0.775,0.190) {scaling line};
+\draw[ink] (1/3,-0.008) -- (1/3,0.008) node[below=5pt] {$\frac13$};
+\draw[ink] (0.194,1/2) -- (0.206,1/2) node[left=5pt] {$\frac12$};
+\draw[ink] (0.194,2/3) -- (0.206,2/3) node[left=5pt] {$\frac23$};
+\end{tikzpicture}
+\caption{The interpolation for \eqref{eq:bilinear} in dimension $n=3$. To the left of the scaling line $x=x_K(y)$ the bounds need no separation of the caps. One point to the right
+of the line, due to Tao, Vargas and Vega, is enough. We join it to $(1,0)$ and to a point close to the critical corner, and gain at every height $0<y<\frac23$.}
+\label{fig:interpolation}
+\end{figure}
+
+We now sum over scales and spell out the details, so that the uniformity stays visible. Write $E$ for the extension operator
+of the graph of $\psi$ over the unit cube. Let $|g|\le1_A$
+for a set $A$ in the cube with $m=|A|>0$. We decompose $(Eg)^2$ by pairs of
+nonadjacent dyadic cubes $Q,Q'$ with adjacent parents.
+Here distinct cubes are adjacent if their closures meet, including at a corner.
+Up to a null set, this partitions the square of the parameter cube off its diagonal.
+At side length $r$ each cube has boundedly many partners. We center
+the rescaling at the center of $Q$. Then both normalized cubes lie in $D$,
+and their size and separation are comparable to one. When we undo the rescaling
+for this pair, \eqref{eq:bilinear} gives
+\[
+ \|E(g1_Q)E(g1_{Q'})\|_{q/2}
+ \lesssim r^{2d(x_K-x)} |A\cap Q|^x |A\cap Q'|^x .
+\]
+
+At this scale the products have horizontal frequency supports in boundedly overlapping cubes of side $O(r)$, centered at twice the centers of the cubes $Q$. With $\theta=\min(q/2,(q/2)')$ we can therefore bound the $L^{q/2}$ norm of their sum, up to a constant, by the $\ell^\theta$ norm of the individual norms. To see this, we insert smooth horizontal projections that equal one on these cubes and have boundedly overlapping enlargements, and then we interpolate the $L^2$ summation bound, which holds by Plancherel, with the triangle inequality on $L^1$ or $L^\infty$, where the kernels are uniformly integrable.
+We also need $2\theta x_K>1$. For $q\le4$ this says $a<q$. For $q\ge4$ it is the same as $q>4/d$, which
+holds because $q>p_c=4$ when $d=1$ and $4/d\le2<q$ when $d\ge2$. The resulting norm is therefore at most
+\[
+ C r^{2d(x_K-x)}
+      \big(m\min(m,r^d)^{2\theta x-1}\big)^{1/\theta}
+ =\begin{cases}
+ C m^{2x_K}(m/r^d)^{2(x-x_K)}, & r^d\ge m,\\
+ C m^{2x_K}(r^d/m)^{2x_K-1/\theta}, & r^d<m .
+ \end{cases}
+\]
+Both exponents of the small ratios are positive. Hence we may sum over the dyadic scales $r$ on both sides of
+$r^d=m$, and we obtain
+\[
+ \|Eg\|_q\lesssim m^{x_K(2/q)}=m^{1/a}.
+\]
+The expansion agrees pointwise with the absolutely convergent
+integral. By the layer-cake formula, this restricted bound gives
+$L^{a,1}\to L^q$ for every pair on the line. We interpolate between two neighboring
+pairs on \eqref{eq:knapp} by the real method and find that $E_\Sigma$ maps $L^{a,u}$ to $L^{q,u}$ for every
+$1\le u\le\infty$. Since $L^{q,u}\subset L^{q,w}$ for $u\le w$, we obtain the Lorentz bound on the patch.
+The strong bound is the case $u=a$, because $a<q$.
+
+\subsection{The entire cone and sharpness of the Lorentz indices}
+
+We first take bounded data supported in a compact radial interval away from zero. The strong bounds below extend the operator to $L^a$ for every pair on the line, and since these extensions agree on common data, real interpolation defines the operator on Lorentz spaces as well. This matters for $u=\infty$, where our special data are not dense. We follow Nicola \cite[Section 2]{Nicola}.
+Write $g_r=g(r\,\cdot)$ for the data on the slice at height $r$. The conical extension
+is the Fourier transform in $r$, up to reflection, of the function
+$r^{n-2}E_\Sigma g_r(rx)$, extended by zero for $r<0$.
+The Hausdorff--Young inequality in Lorentz spaces and the interchange inequality
+\cite[(2.2), Lemma 2.1]{Nicola} bound its $L^q_{x,t}$ norm by
+\[
+ C\|r^{n-2}E_\Sigma g_r(rx)\|_{L^{q',q}_r L^q_x}
+ \lesssim \big\|r^{n-2-n/q}\|g_r\|_{L^a(\Sigma)}\big\|_{L^{q',q}_r},
+\]
+where the second step is the strong bound on the patch.
+Write $1/\alpha=1/q'-1/a$, which is positive by \eqref{eq:knapp}. Also by \eqref{eq:knapp},
+\[
+ n-2-\frac nq=\frac{n-2}a-\frac1\alpha .
+\]
+Since the factor $r^{-1/\alpha}$ belongs to $L^{\alpha,\infty}$ and $a<q$, we can bound the last expression by $C\|g\|_{L^a(r^{n-2}dr\,d\sigma)}$ with H\"older's inequality in Lorentz spaces. This is the strong bound on the entire cone, and interpolation along the line gives
+the Lorentz bounds as before.
+
+It remains to show that $u\le w$ is necessary. For this we superpose caps of many different sizes and move their outputs apart. The details are in
+Appendix~\ref{app:lorentz}. This completes the proof of Theorem~\ref{thm:knapp}.
+
+\subsection{The full range}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stein}]
+Let $q>\frac{2n}{n-1}$ and $q\ge\frac{n+1}{n-1}a'$. If $q=\infty$, then
+$|E_\Sigma g|\le\|g\|_1\le C\|g\|_a$ because $\Sigma$ has finite area. If $q<\infty$, let $a_q$ be the
+exponent that belongs to $q$ in \eqref{eq:knapp}. Our assumption says that $a\ge a_q$. By
+Theorem~\ref{thm:knapp} and H\"older's inequality,
+\[
+ \|E_\Sigma g\|_q\le C\|g\|_{L^{a_q}(\Sigma)}\le C'\|g\|_{L^a(\Sigma)} .
+\]
+
+Now let $\Sigma$ have nonempty relative interior. If $g$ is a nonzero, nonnegative smooth
+function with small support in the interior, then by stationary phase $|E_\Sigma g(x)|\ge c|x|^{-(n-1)/2}$
+for all large $x$ in an open cone of directions, namely those normal to $\Sigma$ at points where $g>c_0$ for a small $c_0>0$.
+This function is not in $L^q$ when $q\le\frac{2n}{n-1}$. If $g$ is the indicator function of a cap of
+radius $r$ in the interior, then $|E_\Sigma g|\ge cr^{d}$ on a box of
+volume $cr^{-d-2}$, so a bound from $L^a$ to $L^q$ implies
+$r^{d-(d+2)/q}\le Cr^{d/a}$ for all small $r$. Letting $r\to0$ we get $\frac{d+2}q\le\frac d{a'}$, that is, $q\ge\frac{n+1}{n-1}a'$.
+\end{proof}
+
+
+\section{Critical square functions: the proof in outline}\label{sec:setup}
+
+We now turn to Theorem~\ref{thm:main} and prove the critical estimate first for waves that are periodic in space, where all sums over frequencies are finite.
+
+\begin{theorem}\label{thm:periodic}
+On any fixed cubic torus, with any orientation of the period lattice,
+the estimate in Theorem~\ref{thm:main}(a) holds at $r=p$ with
+loss $C_\eta h^{-C_n\eta}$ for $0<\eta<1/8$, even for cap radii
+$C h^{1/2-\eta}$ with the original separation. Here $C_n$ is
+dimensional. The prefactor may depend on the period, phase, compact
+patch, $\eta$ and support constants.
+\end{theorem}
+
+Later we use only cap radii $C\sqrt h$; the larger ones cost a factor $h^{-C\eta}$, which is within the claimed loss. The proof occupies this section and the next four, and we begin with a sketch of its two main ideas. Most ingredients are known. The heuristic for the critical exponent comes from \cite[Section 1.4]{OAI}, the comparison of two energies is due to Temur \cite[Section 4]{Temur} for round cones, and the reduction to polynomial phases follows Chen \cite[Section 6.3]{Chen}. Chen also controls the errors for the energy of one coherent wave with a general phase. The new part is this control for both energies at once, each relative to its own density.
+
+\subsection{Why the critical exponent appears}
+Let $G(T,X)$ be a wave with frequencies of size $1/h$. We add auxiliary variables to space and time. One of them is a complex
+number $\tau$ next to the time $T$, and its modulus $s=|\tau|$ sets the width of a Gaussian average, about $(hs)^{1/2}$ in space and $(h/s)^{1/2}$ in direction. Let $\mu$ be the
+squared modulus of the averaged wave. When $s$ is close to $h$, the quantity $(hs)^d\mu$ is comparable to $|G|^2$, up to powers of $s/h$. When $s$ has order one, the average separates the directions of the wave.
+For each fixed $(T,\tau)$ we solve a Dirichlet problem in the remaining variables, with a large parameter $\lambda$,
+\[
+ \det(B+\mathcal H u)=\lambda\mu,\qquad u=0\ \text{on the boundary},
+\]
+where $\mathcal H u$ is an $n\times n$ matrix of second derivatives of $u$ and $B$ is a background matrix of rank one and size $\lambda$. The background
+takes up one of the $n=d+1$ directions. In the other $d$ directions the determinant is of size $(|u|/h^2)^d$, because for $s$ close to $h$ both the
+density $\mu$ and the width of the domain in the auxiliary directions have the scale $h$. This suggests that $|u|\approx h^2\mu^{1/d}$, and then the energy of the solution satisfies
+\[
+ F\approx\int(-u)\mu\approx h^2\int\mu^{1+1/d}\approx h^2\int|G|^{p},\qquad\text{since}\quad 1+\frac1d=\frac n{n-1}=\frac p2 .
+\]
+In the last step the factor $(hs)^{-n}$ from $\mu^{1+1/d}$ cancels the volume of the auxiliary variables, up to powers of $s/h$.
+So the $L^p$ norm at the critical exponent is an energy.
+
+The matrices are quaternionic, because each coordinate of the wave has one real variable and one complex auxiliary variable. These are
+three real slots per index, and they fit into the units $1,\mathbf i,\mathbf j$. The determinant of the quaternionic Hessian has
+divergence-free cofactors, as in the real and the complex case, and this allows us to integrate by parts.
+
+\subsection{The route of the proof}
+We use two energies. The \emph{coherent} energy $F_c$ belongs to the density of the whole sum $G=\sum_\theta G_\theta$. The \emph{diagonal} energy $F_d$ belongs
+to the sum of the densities of the separate pieces $G_\theta$. Both are functions of the three real variables $z=(T,\tau)$, and we will see that both are almost
+superharmonic. Put $b=h^{1-\epsilon}$ with a small $\epsilon>0$, and let $S_g=(\sum_\theta|g_\theta|^2)^{1/2}$ be the square function of the initial data $g_\theta=G_\theta(0)$. If we write $\lessapprox$ for
+inequalities that lose at most small powers of $1/h$, the proof is the chain
+\begin{equation}\label{eq:route}
+ \int_{-1}^1\|G(T)\|_p^p\,dT
+ \ \lessapprox\ b^{-4}\!\!\!\int_{\substack{|T|\le1\\ 2b<s<3b}}\!\!F_c
+ \ \lessapprox\ b^{-2}\!\int_{\mathcal A}F_c
+ \ \lessapprox\ b^{-2}\!\int_{\mathcal A}F_d
+ \ \lessapprox\ b^{-2}\!\!\sup_{s>b,\,|z|\lesssim b}\!\!F_d
+ \ \lessapprox\ \|S_g\|_p^p ,
+\end{equation}
+where $\mathcal A$ is a band at a fixed height $s\sim1$. Figure~\ref{fig:route} shows the regions. At the two ends of \eqref{eq:route} we compare an energy with an $L^p$ norm, as in the heuristic above, and the steps next to them move an almost superharmonic function between small heights and the band. Only in the middle do we compare the whole sum with the separate pieces: at height one the Gaussian average is so wide that few caps contribute at any point, and we can bound $F_c$ by $F_d$ there up to a small power of $1/h$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=2.55cm,y=2.3cm,font=\small,>=stealth]
+\draw[ink,->] (-2.35,0) -- (2.45,0) node[right] {$T$};
+\draw[ink,->] (0,0) -- (0,1.36) node[above] {$s=|\tau|$};
+\fill[priorfill] (-2,0.72) rectangle (2,1.08);
+\draw[provedprior] (-2,0.72) rectangle (2,1.08);
+\node at (-1.42,0.9) {band $\mathcal A$};
+\fill[excludedfill] (-1,0.2) rectangle (1,0.3);
+\draw[excluded] (-1,0.2) rectangle (1,0.3);
+\begin{scope}
+ \clip (-0.5,0.1) rectangle (0.5,0.6);
+ \fill[provednew!75] (0,0) circle[radius=1.02cm];
+\end{scope}
+\draw[ink,densely dotted] (-2.2,0.1) -- (2.05,0.1);
+\node[anchor=west] at (2.05,0.115) {$s=b$};
+\draw[excluded,very thick,->] (-0.78,0.33) -- (-0.78,0.69) node[midway,left] {$F_c$};
+\draw[provednew,very thick,->] (0.72,0.69) -- (0.34,0.4) node[midway,right=7pt] {$F_d$};
+\draw[ink,very thick,->] (-0.7,0.8) -- (0.65,0.8);
+\node[fill=priorfill,inner sep=1.5pt] at (0,0.94) {few caps: $F_c\lessapprox F_d$};
+\node[excluded!85!black,anchor=west] at (1.03,0.26) {the wave, $|T|\le1$};
+\node[provednew,anchor=north] at (0,-0.03) {initial data};
+\end{tikzpicture}
+\caption{The route \eqref{eq:route} in the variables $(T,s)$. The coherent energy on the thin red strip controls the wave on the time interval. We go up to the band, change from the coherent to the diagonal energy there, and come down to the initial time.}
+\label{fig:route}
+\end{figure}
+
+For the light cone the energies come from a divergence-free matrix field and are superharmonic up to an exponentially small flux
+through the boundary \cite[(5.3)]{OAI}, \cite[(4.4)]{Temur}. For a general phase we need a matrix field with small divergence, and we have to bound the error terms by the energies themselves.
+Sections~\ref{sec:current} and~\ref{sec:energy} treat these two points.
+
+\subsection{Reduction to polynomial phases}
+The construction in Section~\ref{sec:current} needs a phase that extends to complex arguments, so we replace the smooth phase by a polynomial. Let $\epsilon=\eta/4$, and cover the patch by $O(h^{-d\epsilon})$ angular balls of radius $h^\epsilon$. If we assign each cap center to exactly one of them, then each cap lies in a constant enlargement of its ball, and we can rotate each group of caps so that its ball is centered at the last axis. (This rotates the spatial period lattice as well, which is why Theorem~\ref{thm:periodic} allows any orientation.) We write
+\[
+ \xi=\kappa(v,1),\qquad \kappa>0,\qquad k=h\kappa\asymp1,\qquad
+ |v|\lesssim h^\epsilon .
+\]
+If we subtract a linear form from $\varphi$, then the output is merely translated at
+each time. We may therefore write the normalized symbol as
+$\kappa f_{\rm sm}(v)$ (sm for smooth) with $f_{\rm sm}(0)=0$ and
+$\nabla f_{\rm sm}(0)=0$. By homogeneity and compactness, the Hessian of
+$f_{\rm sm}$ is uniformly positive definite on a small fixed ball of slopes $v$.
+
+Now let $f$ be the Taylor polynomial of $f_{\rm sm}$ at zero of degree $m$,
+where $(m+1)\epsilon>5n+5$. For $|t|\le1$ the wave multiplier changes by at most
+$O(h^{(m+1)\epsilon-1})$ at each frequency when we replace $f_{\rm sm}$ by $f$. Each cap
+contains $O(h^{-n})$ frequencies, and there are $O(h^{-d/2})$ caps. By
+Cauchy--Schwarz, Parseval and the bounded volume of the torus, the
+error in the sum is therefore bounded in $L^\infty$ by
+\[
+ C h^{(m+1)\epsilon-1-n/2-d/4}
+ \Big\|\Big(\sum_\theta|g_\theta|^2\Big)^{1/2}\Big\|_p ,
+\]
+where $g_\theta$ are the periodic inputs. This is negligible.
+
+Since the centers of the balls and the rotations vary in compact sets, for fixed $\epsilon$ the polynomials $f$ have bounded coefficients, and their Hessians at zero have a uniform positive lower bound. By the holomorphic inverse function theorem there is a common complex ball on which $(\nabla f)^{-1}$ exists, and on a smaller ball every fixed number of its derivatives is uniformly bounded. The radii of both balls may depend on $\epsilon$ but not on $h$, and we work on such a smaller ball below.
+
+\section{A tangent current for curved phases}\label{sec:current}
+
+In this section we attach to a wave a positive matrix field $A_0$, the current, with three properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item Its time component is the squared modulus of a Gaussian average of the wave.
+\item It is tangent to the level sets of a holomorphic function $\Phi$. Then it does not see the background, which is a large multiple of $|\Phi|^2$.
+\item Its divergences are small.
+\end{enumerate}
+For the quadratic phase $|v|^2/2$, which describes the light cone in suitable coordinates, the current of \cite{OAI} has these properties and is exactly divergence free. For a general
+phase Chen \cite[Section 3]{Chen} keeps (i) and (ii) and makes the divergences small, with a current that is built from secant averages of the gradient of the phase.
+We use a variant with midpoints, for which the divergences have an explicit structure. The angular average in
+Section~\ref{sec:averaging} is new and uses this structure.
+
+We use the three real slots and the quaternionic conventions of
+\cite[Sections 2--3]{OAI}. The auxiliary complex plane is
+$\mathbb C_{\mathbf k}=\mathbb R+\mathbf k\mathbb R$, where
+$\mathbf i\mathbf j=\mathbf k$. Write
+$e_0=1,e_1=\mathbf i,e_2=\mathbf j$. For a quaternionic Hermitian matrix $A$,
+the associated real tensor has the entries
+\[
+ A^{\mathbb R}_{\mu\alpha,\nu\beta}
+ =\operatorname{Re}(\overline{e_\alpha} A_{\mu\nu}e_\beta).
+\]
+Divergences below act on this real tensor in all $3(n+1)$ variables.
+The three coordinates over the time index are $T,\operatorname{Re}\tau,
+\operatorname{Im}\tau$. Write $(P,Z)\in\mathbb C_{\mathbf k}^{d}
+\times\mathbb C_{\mathbf k}$ for the auxiliary spatial coordinates.
+The three coordinates over the $j$th space index are $X_j,\operatorname{Re}P_j,\operatorname{Im}P_j$ for $j\le d$, and
+$X_n,\operatorname{Re}Z,\operatorname{Im}Z$ for $j=n$. This fits the units, since $(x+\mathbf ky)\mathbf i=x\mathbf i+y\mathbf j$ for real $x,y$.
+Set
+\[
+ s=|\tau|,\qquad b=h^{1-\epsilon},\qquad e=\tau/s,\qquad
+ \iota_e(x+iy)=x+e\mathbf i y\quad(x,y\in\mathbb R).
+\]
+The map $\iota_e$ is a real-linear isometry. It
+converts the ordinary complex plane of Fourier coefficients into a plane in the quaternions.
+
+On our chart let $f$ be the real analytic phase in slope coordinates, and put
+$H(v)=D^2 f(v)>0$. We define $L$ by
+\[
+ L(\nabla f(v))=f(v)-v\cdot\nabla f(v),\qquad\text{so that}\qquad
+ \nabla L(\nabla f(v))=-v .
+\]
+For complex arguments we use the holomorphic extension of $L$ and the bilinear dot product.
+With $W=P/\tau$ and $\Phi=Z-\tau L(W)$, put
+\begin{align}
+ V_v&=\left(1,\frac{W+\nabla f(v)}2,
+          L(W)+\frac12\nabla L(W)\cdot(\nabla f(v)-W)\right)^{t},\label{eq:Vv}\\
+ m_{\kappa,v}&=(\kappa/s)^{d/2}
+ \exp\left(-\frac{\kappa s}{2}
+     (W-\nabla f(v))^* H(v)^{-1}(W-\nabla f(v))\right).\label{eq:mv}
+\end{align}
+The star in the exponent denotes the conjugate transpose. For the individual
+modes
+\[
+ U_{\kappa,v}=c_{\kappa,v}\exp\big(i\kappa(-Tf(v)+X'\cdot v+X_n)\big)
+\]
+of a finite sum we define $B_{\kappa,v}=m_{\kappa,v}U_{\kappa,v}$ and
+\[
+ \chi=\sum_{\kappa,v} V_v\,\iota_e(\overline{B_{\kappa,v}}),\qquad
+ A_0=\chi\chi^* .
+\]
+The order and the conjugation matter here. In real components, each
+summand is
+\[
+ V_v\big(\operatorname{Re} B_{\kappa,v}
+        -e\mathbf i\operatorname{Im} B_{\kappa,v}\big).
+\]
+This is the conjugated-mode convention of
+\cite[(2.1), (2.6), (2.14)]{OAI} and \cite[(3.4)]{Chen}.
+In particular $\chi_T=\iota_e(\overline{\sum B_{\kappa,v}})$, and therefore
+\[
+ (A_0)_{TT}=\Big|\sum B_{\kappa,v}\Big|^2 .
+\]
+When $f(v)=|v|^2/2$ we have $L(W)=-W\cdot W/2$, and the last component of $V_v$ is $-W\cdot v/2$.
+In this case the lift is exactly the null-coordinate current of
+\cite[Proposition 2.2]{OAI}. For other phases the first component $1$ of $V_v$ gives property (i), and the last component is
+chosen so that $(\partial\Phi)V_v=0$, which is property (ii).
+
+\begin{proposition}[Estimates before angular averaging]\label{prop:current}
+Let $s\in[b,3]$, $\delta=(h/s)^{1/2}$, $\ell=\log(1/h)$ and
+$\nabla f(v_0)=\operatorname{Re}W$. Work on the fixed small chart, with
+$k=h\kappa$ in a fixed compact subinterval of $(0,\infty)$ and
+$\sum|c_{\kappa,v}|^2\le 1$ on the frequency lattice of a fixed torus.
+The tensor $A_0$ is positive semidefinite and $(\partial\Phi)A_0=0$.
+
+Let $\mathcal D_j A_0$ denote any time component of
+$\operatorname{div} A_0^{\mathbb R}$ for $j=1$, or
+$\operatorname{div}\operatorname{div} A_0^{\mathbb R}$ for $j=2$.
+At each evaluation point $s^j\mathcal D_j A_0$ is, up to $O_N(h^N)$
+for every $N$, a sum of real bilinear terms
+\begin{equation}\label{eq:pair-defect}
+ \sum_{a,a'} D_{a,a'}\,B_a^{(r)}B_{a'}^{(r')},
+ \qquad a=(\kappa,v),\quad a'=(\kappa',v'),
+ \quad r,r'\in\{\operatorname{Re},\operatorname{Im}\},
+\end{equation}
+where the superscripts denote components. There are a bounded number of
+such sums. Each symbol $D$ has a smooth extension in
+$(k,(v-v_0)/\delta,k',(v'-v_0)/\delta)$ with
+\[
+ \|D\|_{C^M}\le C_M\delta(1+\ell)^{C_M}
+ \qquad(M\ge 0).
+\]
+The support has both scaled slopes and $|\operatorname{Im}W|/\delta$
+bounded by $2\ell$, with radial variables in a fixed compact subinterval
+of $(0,\infty)$. For any smooth real function $g=g(\Phi/b)$,
+$\mathcal D_j(g A_0)=g\mathcal D_j A_0$ exactly.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:current}. Here is the idea. Near a point where $\operatorname{Re}W=\nabla f(v_0)$ the Gaussians select slopes with $|v-v_0|\lesssim\delta\ell$, and after a linear change of variables that normalizes this range, the phase becomes a perturbation of size $O(\delta(1+\ell)^{C})$ of the quadratic phase $|y|^2/2$. Since both divergences vanish for the quadratic phase, the coefficients of the divergences for $f$ have the size of the perturbation.
+
+\subsection{Averaging angular modulations}\label{sec:averaging}
+
+The bound in Proposition~\ref{prop:current} is relative to the individual modes $B_a$, but we need one relative to a density of the whole sum. Since $|\sum B_a|^2$ itself can vanish at points where the errors do not, we replace it by a positive average that controls errors localized to a shrinking angular patch. Write
+$\langle y\rangle=(1+|y|^2)^{1/2}$.
+Throughout this subsection the scaled frequencies
+\[
+    k=h\xi_n,\qquad v=\xi'/\xi_n
+\]
+range over a fixed compact subset of $(0,\infty)\times\mathbb R^d$,
+where $d=n-1$, $p=2n/d$ and $0<h<1$. For $0<\rho<1/4$ set
+$\beta=1-\rho$ and define
+\begin{equation}\label{eq:angular-weight}
+    d\nu_h(a)=d\delta_0(a)+w_h(a)\,da,\qquad
+    w_h(a)=\langle a\rangle^{-d-\beta}\langle h^2a\rangle^{-4},
+    \qquad a\in\mathbb R^d .
+\end{equation}
+Here $\delta_0$ is the unit point mass at zero. The mass of $\nu_h$ is
+bounded independently of $h$. At fixed auxiliary parameters, let
+$U_\xi$ be arbitrary scalar mode coefficients, possibly including
+a Gaussian and a time phase. On a spatial torus put
+\begin{equation}\label{eq:angular-density}
+ U_a(X)=\sum_\xi U_\xi e^{iX\cdot\xi+ia\cdot v},
+ \qquad
+ \mathcal M_h[U](X)=J_h*_X\int |U_a|^2\,d\nu_h(a).
+\end{equation}
+The sum runs over the dual lattice in the indicated patch.
+We use the periodized probability kernel
+$J_h$ of $C_n h^{-n}\langle X/h\rangle^{-M}$, $M=2n+4$.
+The estimates are uniform in the lattice and its orientation. In
+Euclidean space we use Fourier integrals and the unperiodized kernel.
+
+Two waves already show what the average does. Suppose that two modes have the values $B$ and $-B$ at some point, and that their slopes $v,v'$
+have distance $\delta=(h/s)^{1/2}$. The density of their sum vanishes at this point, but the errors in Proposition~\ref{prop:current} can have size $\delta|B|^2$.
+After modulation and averaging in $a$ the density becomes
+\[
+ |B|^2\int\big|1-e^{ia\cdot(v-v')}\big|^2\,d\nu_h(a)\ \sim_\rho\ \delta^{\beta}|B|^2 .
+\]
+Hence the relative error is $\delta^{1-\beta}=\delta^\rho$, which is small. This is the reason for the condition $\beta<1$.
+
+For a symbol $D(k,v,\widetilde k,\widetilde v)$, we write
+$\mathcal B_a[U,V]$ for the product $U_a V_a$ with its double
+sum weighted term by term by $D$. Either factor may independently
+be conjugated, and it then keeps its original frequency labels in $D$.
+
+\begin{proposition}\label{prop:averaging}
+The average satisfies the following two bounds.
+\begin{enumerate}
+\item For coefficients of a spatial input $f$ in the fixed patch,
+\begin{equation}\label{eq:angular-input}
+ \left\|\int |f_a|^2\,d\nu_h(a)\right\|_{p/2}
+ \ \le\ \int\|f_a\|_p^2\,d\nu_h(a)
+ \ \lesssim_\rho\
+ \begin{cases}
+ h^{-2\rho}\|f\|_p^2 & n=2,\\
+ \|f\|_p^2 & n\ge3 .
+ \end{cases}
+\end{equation}
+This also bounds $\|\mathcal M_h[f]\|_{p/2}$, and pointwise
+$\mathcal M_h[f]\ge J_h*|f|^2$.
+\item Let $h^2\le\delta\le 1$ and $R\ge1$. In the variables
+$(k,u,\widetilde k,\widetilde u)$ with
+$v=v_0+\delta u$ and $\widetilde v=\widetilde v_0+\delta\widetilde u$,
+suppose the symbol is supported in fixed compact $k,\widetilde k$
+intervals and $|u|,|\widetilde u|\le 2R$. Suppose its derivatives
+of orders zero through $4N$ in these variables are bounded by $A$,
+where $N=4n+12$. Then
+\begin{equation}\label{eq:angular-error}
+ J_h*_X\int|\mathcal B_a[U,V]|\,d\nu_h(a)
+ \ \lesssim_\rho\
+ A R^{2d}\delta^{-\beta}
+ \mathcal M_h[U]^{1/2}\mathcal M_h[V]^{1/2}.
+\end{equation}
+The estimate includes finite real bilinear combinations of the two
+complex modes, with the sum of the corresponding bounds.
+\end{enumerate}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:averaging}. The weight has to balance two demands. When we apply the second bound we need $\beta<1$, as in the example, because the symbols in
+Proposition~\ref{prop:current} have size $\delta$. For the first bound we note that on the fixed patch of frequencies a modulation by $e^{ia\cdot v}$ has norm at most $C\langle a\rangle^{1/n}$ on $L^p$, so
+a weight of size $|a|^{-d-\beta}$ should have $\beta>2/n$. For $n\ge3$ there is room for both demands. For $n=2$ they exclude each other. We then keep $\beta<1$ and cut the weight off at $|a|\sim h^{-2}$, and this costs the harmless factor $h^{-2\rho}$.
+
+We will use the second bound with $\delta=(h/s)^{1/2}$, $R=\log(1/h)$ and
+$b=h^{1-\epsilon}\le s\le3$. The hypothesis on
+$\delta$ then holds for small $h$. If $A\lesssim s^{-j}\delta R^C$, as in
+Proposition~\ref{prop:current}, then
+the coefficient in \eqref{eq:angular-error} is at most
+\[
+ C' s^{-j}\delta^\rho R^{C+2d}
+       \ \lesssim_{\epsilon,\rho,C}\ s^{-j}h^{\epsilon\rho/4}.
+\]
+This is a positive power saving for each fixed $\epsilon,\rho>0$.
+
+\section{Propagation through an annulus with drift}\label{sec:drift}
+
+The energies in the next section are functions of the three real variables $z=(T,\tau)\in\mathbb R\times\mathbb R^2$, and they are superharmonic up to a small drift. Here we compare any such function on a thin cylinder with its values at a fixed positive radius, in both directions; because we can afford an arbitrarily small power of the inner radius $b=h^{1-\epsilon}$, tests with explicit functions suffice. Sharper comparisons of this kind are in \cite[Section 6]{OAI}, \cite[Lemma 11]{Temur} and \cite[Section 5]{Chen}.
+
+Write $s=|\tau|$ and $R=|z|$. Integrals without a measure in this
+section use $dz$. Suppose that $F\ge0$ is smooth for $b<s<3$ and satisfies
+\begin{equation}\label{eq:weak-drift}
+ \int F\Delta\eta\le \zeta\int F(s^{-1}|\nabla\eta|+s^{-2}\eta)
+ \qquad(0\le\eta\in C^\infty_c(\{b<s<3\})).
+\end{equation}
+This holds, for example, if $\Delta F\le\operatorname{div}(F\vec\beta)+cF$ with a vector field $|\vec\beta|\le\zeta/s$ and a function $|c|\le\zeta/s^2$, as we see when we integrate by parts. The field $\vec\beta$
+is the drift. The weak form \eqref{eq:weak-drift} has the advantage that no derivative of the drift appears.
+
+\begin{lemma}\label{lem:drift}
+Fix $0<\alpha<1/16$. There are $0<s_*<1/4$, $C>4$ and
+$\zeta_*>0$, depending only on $\alpha$, for which the following
+holds when $b>0$ is sufficiently small and $\zeta\le\zeta_*$.
+Write $\mathcal A=\{|T|\le2,\ s_*\le s\le2s_*\}$. Then
+\begin{align}
+ b^{-2}\int_{|T|\le1,\,2b<s<3b}F
+ &\lesssim_\alpha b^{-\alpha}\int_{\mathcal A}F,
+ \label{eq:driftout}\\
+ \int_{\mathcal A}F
+ &\lesssim_\alpha b^{-8\alpha}
+     \sup_{\{s>b,\,R\le Cb\}} F .\label{eq:driftin}
+\end{align}
+\end{lemma}
+
+We prove the lemma in Appendix~\ref{app:drift} by inserting two explicit test functions into \eqref{eq:weak-drift}. For the first bound we use essentially $s^\alpha$ with cutoffs. For the
+second bound we use a function that behaves like $s^\alpha R^{-1-8\alpha}$, which is close to the Green function $R^{-1}$ of the Laplacian in three dimensions. For $s>0$ the Laplacian of our function is positive. After the cutoffs a negative
+part remains only in $R\le Cb$.
+
+\section{The two energies}\label{sec:energy}
+
+We adapt the determinant energy of \cite[Sections 3--5]{OAI} and use coherent and diagonal densities as in \cite[Sections 4--5]{Temur}. Later we will compare the two energies on a band of radii. We keep the angular average inside each density, and the main difference from the exactly conserved case is the estimate for the two error terms in \eqref{eq:adjoint-identity} below. Apart from the calculus of quaternionic matrices we take three facts from \cite{OAI} and \cite{Chen}: the solution of the Dirichlet problem
+in Section~\ref{sec:adjoint} with its comparison principle, the relations \eqref{eq:Fsize} for its energy, and the balance law \eqref{eq:adjoint-identity}. Table~\ref{tab:symbols} collects the notation.
+
+\begin{table}[t]
+\centering
+\caption{The notation of Sections~\ref{sec:energy} and~\ref{sec:compare}. The definitions are in Section~\ref{sec:energy}, except that of $\delta$, which is from Proposition~\ref{prop:current}.}
+\label{tab:symbols}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$z=(T,\tau)$, $s=|\tau|$ & time and its complex companion, $b<s<3$\\
+$X$ & space, on a torus\\
+$P=\tau W$, $Z=\tau L(W)+bQ$ & complex auxiliary variables, $|W|<w_0$ and $|Q|<\frac1{10}$\\
+\midrule
+$h$ and $b=h^{1-\epsilon}$ & wavelength and smallest radius $s$\\
+$\delta=(h/s)^{1/2}$ & range of slopes seen by the Gaussian at height $s$\\
+$\lambda=h^{-40n}$ and $h^{50n}$ & factors in front of the background and of the regularizer\\
+\midrule
+$A$ and $\mu=A_{TT}$ & current (averaged and regularized) and its density\\
+$u\le0$ and $F$ & potential, solution of a Dirichlet problem with density $\mu$, and its energy\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Geometry and notation}
+We work on the spatial torus of Theorem~\ref{thm:periodic}. The initial functions $g_\theta$ have frequency supports as there, in a single slope ball $|v|\le C h^\epsilon$
+on the analytic chart, with $f(0)=0$ and $\nabla f(0)=0$.
+We normalize $\sum_\theta\|g_\theta\|_2^2=1$, and all constants may depend
+on the fixed torus size. As before $b=h^{1-\epsilon}$, and $b<s<3$.
+At fixed $z=(T,\tau)$ we use the fiber with variables
+$Y=(X,P,Z)$. It is the product of the torus with the following domain in the imaginary
+coordinates:
+\[
+ r=|W|^2/w_0^2+100|Q|^2-1<0,\qquad Q=\Phi/b,\quad
+ P=\tau W,\quad Z=\tau L(W)+bQ .
+\]
+Here $w_0>0$ is a sufficiently small constant and $L$ is holomorphic
+on a neighborhood of the closed $W$ ball, with bounded derivatives. While the bound on $W$ keeps us in the analytic chart, the bound on $Q$ confines $\Phi$ to the scale $b$. All complex derivatives of this chart use $\mathbb C_{\mathbf k}$.
+
+We use the quaternionic Hessian $\mathcal H$ and gradient $\mathcal G$ of
+\cite[Lemma 3.1]{OAI}. Explicitly,
+\[
+ \mathcal G_\mu=\sum_\alpha e_\alpha\partial_{\mu\alpha},\qquad
+ (\mathcal H v)_{\mu\nu}
+ =\sum_{\alpha,\beta}e_\alpha\overline{e_\beta}
+ \partial_{\mu\alpha}\partial_{\nu\beta}v .
+\]
+With the real trace pairing
+$A:B=\operatorname{Re}\operatorname{tr}(AB)$ this gives
+$A:\mathcal H v=A^{\mathbb R}:D^2v$. A subscript $Y$ removes the time
+row and column. We write $\det$ for the Moore determinant of a quaternionic Hermitian matrix, which is the
+product of its real eigenvalues, counted with quaternionic multiplicity, and $\mathcal C$ for its cofactor. Thus
+$\mathcal C(H):K$ is the derivative of $\det$ at $H$ in the direction $K$.
+We use the cofactor restriction and zero-divergence identities of
+\cite[Lemmas 3.2--3.3]{OAI}, see also \cite[(2.9) and Lemma 2.1]{Chen}.
+
+Let $D_0=(W/w_0,10Q)$, and let $J$ be its complex Jacobian in the full
+auxiliary coordinates. Then $\mathcal H r=4J^*J$ and $\mathcal G r=2J^*D_0\mathbf i$.
+The quaternionic null line of $\mathcal H r$ is orthogonal to $\mathcal G r$ and annihilated
+by $\partial\Phi$. The fiber Jacobian $\partial D_0/\partial(P,Z)$ is invertible, and its inverse has
+norm $O(s)$ by the explicit formulas for $P$ and $Z$. Consequently
+\begin{equation}\label{eq:fiber-bounds}
+ \mathcal H_Y r\gtrsim s^{-2}I,\qquad
+ (\mathcal G_Yr)(\mathcal G_Yr)^*\le\mathcal H_Y r,\qquad
+ \det\mathcal H_Y r\asymp b^{-2}s^{-2d}.
+\end{equation}
+For the last relation we note that the complex Jacobian of $(W,Q)\mapsto(P,Z)$ is
+$\tau^d b$. The imaginary volume is therefore $s^{2d}b^2\,dW\,dQ$,
+with the same factor for integration against $\delta(r)$ in these
+coordinates. As background we take $B_0=\lambda|\Phi|^2$ with the large constant $\lambda=h^{-40n}$.
+Then $B=\mathcal H B_0=4\lambda(\partial\Phi)^*\partial\Phi$ has
+rank one, and the nonzero eigenvalue of its spatial block is
+comparable to $\lambda$ since $\partial_Z\Phi=1$.
+
+\subsection{Currents and defects}
+For each $a$ we replace the coefficients of each $g_\theta$ by their
+modulations in \eqref{eq:angular-density}. The modulated scalar
+is conjugated as a whole in the lift, so the angular exponential
+inside $\iota_e$ is $\exp(-i a\cdot v)$. When we take the squared
+time component, we recover exactly the squared modulus of the
+positive-sign modulated sum. We form either the current $A_0$ of the
+sum (the coherent case) or the sum of the currents $A_0$ of the separate $g_\theta$ (the diagonal case), and denote the
+result by $A_a$. Fix a smooth $0\le\varpi\le1$ equal to one on
+$|Q|\le 1/100$ and supported in $|Q|<1/20$. In either case set
+\[
+ A_w=\varpi(Q)J_h*_X\int A_a\,d\nu_h(a),\qquad
+ A=A_w+h^{50n}\mathcal C(\mathcal H r),\qquad
+ \mu=A_{TT}.
+\]
+Because the cofactor has its image in the null line above and its time entry is $\det\mathcal H_Y r$, we have $A\ge0$, $A:B=0$ and $\mu>0$. The added part is the same in both cases, and it gives $\mu\gtrsim h^{50n}$. At fixed $h$ we may take every derivative under the average, since the frequencies form a finite set and the modulations have modulus one.
+
+Let $\mathcal D_j$ be as in Proposition~\ref{prop:current}. For either
+current, uniformly on every fiber,
+\begin{equation}\label{eq:relerr}
+ |\mathcal D_j A|\le C s^{-j}h^{\epsilon\rho/4}\mu,\quad j=1,2.
+\end{equation}
+Without the average this can fail at points where the waves cancel. The bound follows from Propositions~\ref{prop:current} and~\ref{prop:averaging}, and we give the details in
+Appendix~\ref{app:energy}.
+
+\subsection{Adjoint energy identity}\label{sec:adjoint}
+The energy is defined through the solution of a Dirichlet problem on each fiber. By
+\cite[Theorem A.1]{OAI}, which is also \cite[Proposition 2.2]{Chen}, there is a unique smooth
+solution $u$ up to the wall $r=0$, depending smoothly on $z$, with
+\[
+ M_u=\mathcal H_Y(B_0+u)>0,\qquad \det M_u=\lambda\mu,
+ \qquad u|_{r=0}=0,\qquad u\le0.
+\]
+All hypotheses hold by \eqref{eq:fiber-bounds}, the smooth dependence
+of the chart and $\det B_Y=0$, where the last relation uses $n\ge2$. Put
+\[
+ X_0=\int(-u)\mu\,dY,\quad
+ F=X_0+\lambda^{-1}\int u\int_0^1\det M_{t u}\,dt\,dY.
+\]
+By \cite[Section 4.4 and Lemma 4.3]{OAI}, see also \cite[Section 2.4]{Chen},
+\begin{equation}\label{eq:Fsize}
+ \frac{n-1}{n+1}X_0\le F\le X_0,\qquad
+ \frac{d}{dt}F(\mu_t)=\int(-u_t)\,\dot\mu_t\,dY
+\end{equation}
+for a smooth positive density family on a fixed fiber with fixed
+background and solution $u_t$. These identities are spatial and
+require no conservation of the current. They show in particular that $F$ is increasing in
+its density. By integration of the logarithmic derivative they also give, as in \cite[Lemma 10]{Temur},
+\[
+ F(c\mu)\le c^{(n+1)/(n-1)}F(\mu)\qquad(c\ge1).
+\]
+
+Write $\mathfrak d=\operatorname{div} A^{\mathbb R}$, and $\mathfrak d_z$ for its three
+time components. Let $\Xi\ge0$ be the matrix that we obtain from $\mathcal H(B_0+u)$ when we replace its
+top-left entry by $c^*M_u^{-1}c$, where $c$
+is the remaining part of its first column. For every compactly
+supported smooth test $\eta$ in the time variables we have the following
+form of Chen's exact balance law \cite[Proposition 2.4]{Chen}.
+\begin{align}
+ \int F\Delta\eta\,dz+\iint\eta A:\Xi\,dY\,dz
+ &=\int\eta\,\mathcal W\,dz
+   +\iint u(2\mathfrak d_z\cdot\nabla\eta+
+              \eta\operatorname{div}\mathfrak d)\,dY\,dz,\label{eq:adjoint-identity}\\
+ \mathcal W&=\int\delta(r)(u/r)(\mathcal G r)^* A_w\, \mathcal G r\,dY .\notag
+\end{align}
+Here $u/r$ denotes its smooth boundary value.
+
+In Appendix~\ref{app:energy} we verify the signs and show that the flux $\mathcal W$ through the boundary is negligible,
+\begin{equation}\label{eq:flux}
+ \mathcal W=O_N(h^N)F\qquad\text{for all }N.
+\end{equation}
+For nonnegative tests $\eta$ we may drop the term $A:\Xi$ in \eqref{eq:adjoint-identity}. Then \eqref{eq:relerr},
+\eqref{eq:Fsize} and \eqref{eq:flux} give \eqref{eq:weak-drift} with
+$\zeta=O(h^{\epsilon\rho/4})$. So both energies satisfy the hypothesis of Lemma~\ref{lem:drift} when $h$ is small.
+
+\section{The square function of the initial data}\label{sec:compare}
+
+Let $F_c,F_d$ be the coherent and diagonal energies.
+Write $G_\theta(T)=e^{-iT\kappa f(v)}g_\theta$ in multiplier notation,
+$G(T)=\sum_\theta G_\theta(T)$, and
+$S_g=(\sum_\theta|g_\theta|^2)^{1/2}$. We assume that the cap centers
+are $c\sqrt h$-separated and that their radii are at most $C h^{1/2-\eta}$,
+$0<\eta<1/8$. With $\alpha,\epsilon,\rho$ fixed as above, the notation
+$h^{-O_n(\epsilon)}$ below means at most $C h^{-m_n\epsilon}$, and $h^{O_n(\epsilon)}$ means at least $C^{-1}h^{m_n\epsilon}$,
+where $m_n$ depends only on $n$ and the constant may depend on the
+fixed parameters and phase. This distinction matters because the
+analytic chart is chosen using $\epsilon$.
+
+\begin{lemma}\label{lem:comparison}
+For the band $\mathcal A$ and constant $C$ of Lemma~\ref{lem:drift},
+the following hold for sufficiently small $h$:
+\begin{align}
+ F_c&\lesssim h^{-O_n(\eta)} F_d &&(z\in\mathcal A),\label{eq:middle}\\
+ F_d&\lesssim b^2 h^{-O_n(\epsilon)-p\rho}\|S_g\|_p^p
+      &&(s>b,\ R\le Cb),\label{eq:initial}\\
+ F_c&\gtrsim b^2 h^{O_n(\epsilon)}\|G(T)\|_p^p
+      &&(2b<s<3b).\label{eq:final}
+\end{align}
+\end{lemma}
+
+The first bound compares the two energies at a fixed height, while the other two connect them to the initial data and to the wave.
+
+\begin{proof}
+We begin with \eqref{eq:middle}. On $\mathcal A$ we retain those caps that meet
+$|v-v_0|\le\sqrt h\log(1/h)$, where $\nabla f(v_0)=\operatorname{Re}W$.
+By packing, their number is at most $C_\eta h^{-d\eta}$ for small $h$.
+All omitted terms in the time row are $O_N(h^N)$ for every $N$, because of
+the Gaussian and $s\ge s_*$, and this is uniform in the modulation.
+Cauchy--Schwarz, the positive average and the common regularizer
+therefore give
+\[
+ \mu_c\le C h^{-d\eta}\mu_d .
+\]
+Now \eqref{eq:middle} follows from the monotonicity and the scaling bound after \eqref{eq:Fsize}.
+
+The proofs of \eqref{eq:initial} and \eqref{eq:final} make the heuristic $|u|\approx h^2\mu^{1/d}$ of
+Section~\ref{sec:setup} precise. We bound $|u|$ by explicit barriers, from above on the whole fiber and from below on balls of radius $ch$. The details are in Appendix~\ref{app:comparison}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+We first take the analytic chart. We apply \eqref{eq:driftout} to $F_c$,
+then \eqref{eq:middle}, then \eqref{eq:driftin} to $F_d$.
+With the other two bounds of Lemma~\ref{lem:comparison} this gives
+\[
+ \int_{-1}^1\|G(T)\|_p^p\,dT
+ \lesssim b^{-9\alpha}
+ h^{-O_n(\eta)-O_n(\epsilon)-p\rho}\|S_g\|_p^p .
+\]
+The normalization disappears by homogeneity. For a smooth phase, we group the caps according to a containing chart with slope radius $C h^\epsilon$, as described in Section~\ref{sec:setup}, where the Taylor replacement has a negligible error. We sum over the $O(h^{-d\epsilon})$ groups by the triangle inequality, with the full input square function for each of them, and choose $\epsilon=\rho=\alpha=\eta/4$ to obtain the claimed dimensional multiple of $\eta$ in the exponent.
+When $h$ is bounded away from zero, the numbers of frequencies and of
+pieces are bounded, so the result follows for finite Fourier sums.
+\end{proof}
+
+\section{From periodic waves to cones and hypersurfaces}\label{sec:transfer}
+
+We now deduce Theorem~\ref{thm:main} from Theorem~\ref{thm:periodic}: we remove the period, pass from free waves to functions with Fourier support near the cone and to hypersurfaces, and interpolate down to exponents below $p$.
+
+The phase $\varphi$, the group $U(t)$ and the exponent $p$ are those of Theorem~\ref{thm:main}. We work
+on a compact conic subpatch with $c\le h|\xi|\le C$.
+Fix directions $\omega_\theta$ separated by $c_0\sqrt h$, allowing
+a bounded number of such families. The spatial caps and the
+corresponding space-time sectors are
+\begin{align*}
+ P_\theta&=\{\xi:\ c\le h|\xi|\le C,\
+       |\xi/|\xi|-\omega_\theta|\le C_0\sqrt h\},\\
+ \Gamma_\theta&=\{(\xi,\lambda):\ \xi\in P_\theta,\
+                   |\lambda+\varphi(\xi)|\le C_0\}.
+\end{align*}
+The constants in these definitions can be enlarged by fixed factors,
+with the resulting supports still in the chart. Write
+$S(f)=(\sum_\theta|f_\theta|^2)^{1/2}$ for a family of functions.
+
+\begin{proposition}\label{prop:transfer}
+For every $\gamma>0$ and arbitrary Schwartz families with
+$\operatorname{supp}\widehat f_\theta\subset P_\theta$ and
+$\operatorname{supp}\widehat g_\theta\subset\Gamma_\theta$ one has
+\begin{align}
+ \left\|\sum_\theta U(t)f_\theta\right\|_{L^p(\mathbb R^n\times[-1,1])}
+  &\lesssim_\gamma h^{-\gamma}\|S(f)\|_{L^p(\mathbb R^n)},
+       \label{eq:free-transfer}\\
+ \left\|\sum_\theta g_\theta\right\|_{L^p(\mathbb R^{n+1})}
+  &\lesssim_\gamma h^{-\gamma}\|S(g)\|_{L^p(\mathbb R^{n+1})}.
+       \label{eq:sector-transfer}
+\end{align}
+\end{proposition}
+
+We prove this in Appendix~\ref{app:transfer}. For \eqref{eq:free-transfer} we
+use that waves travel with bounded speed. On a unit cube the output for
+$|t|\le1$ depends on the data in a fixed ball, up to negligible errors, so
+we can cut the data off to this ball and extend them periodically. For
+\eqref{eq:sector-transfer} we use the actual time slices
+of $g_\theta$ as initial data, as in \cite[Lemma 16]{Temur}. Our version needs only the fixed time interval of Theorem~\ref{thm:periodic}. On a time interval of length one, a function $g$ with Fourier support near the cone differs from a free wave only by factors $e^{iuv}$ with $|v|\le C_0$ in frequency, and polynomials in $u$ approximate these factors well. With a polynomial kernel $H_m$ on $[-1,1]$ of degree $m\sim\log(1/h)$ we can therefore recover $g(t)$ from the free waves that start at the slices $g(t-u)$, $|u|\le1$:
+\[
+ g(t)=\int_{-1}^1 H_m(u)U(u)g(t-u)\,du+\text{negligible}.
+\]
+We then apply \eqref{eq:free-transfer} to each slice.
+
+\subsection{Cones and affine sections}\label{sec:sections}
+If we dilate the frequencies by $h$, then \eqref{eq:sector-transfer} becomes a statement on a fixed annulus, with thickness $O(h)$ and angular width $O(\sqrt h)$. A fixed invertible affine change of the frequency variables only induces a common modulation and a linear change of the physical coordinates, so it preserves the inequality.
+
+\emph{General cones.}
+Take a smooth cone away from its vertex whose curvature is definite in the $n-1$ directions transverse to the rays. Near any point we project along a direction transverse to the tangent plane and choose the sign of the last coordinate so that the cone becomes a graph $\lambda=-\varphi(\xi)$ with $D^2\varphi$ positive definite on $\xi^\perp$, as above. This is possible because the Hessian of the graph function represents the second fundamental form up to a nonzero scalar, and $\varphi$ is homogeneous of degree one because the cone is invariant under dilations. Directions in the projected patch are locally bi-Lipschitz coordinates for the rays, so finitely many such charts cover any compact truncated portion of the cone. We assign each sector by its center to a smaller chart, so that fixed enlargements stay in the larger charts for small $h$, and the sum of the finitely many estimates costs only a constant.
+
+\emph{Sections.}
+Now we cut the cone by an affine hyperplane transverse to the rays and choose affine coordinates in which the section lies at last coordinate zero. Given caps in this section of tangential diameter $O(\sqrt h)$ and normal thickness $O(h)$ with centers separated at scale $\sqrt h$, we thicken every cap in the extra coordinate by the same interval $[-h,h]$. The points of these products have distance $O(h)$ from the cone, and their directions differ from the central ray by $O(\sqrt h)$, so the products lie in fixed enlargements of cone sectors; by transversality, their centers remain separated in ray coordinates on each compact chart. Let $f_\theta$ be functions with Fourier supports in the section caps. As in \cite[Section 8]{Temur}, we tensor each of them with the same nonzero Schwartz function of one variable whose Fourier transform is supported in $[-h,h]$, apply the estimate for the cone, and cancel the common $L^p$ norm from the two sides.
+
+\emph{Hypersurfaces.}
+Every compact smooth hypersurface patch $\Sigma$ in $\mathbb R^n$ with definite second fundamental form is such a section, namely of the cone parametrized by $(r\omega,r)$, $\omega\in\Sigma$, near $r=1$. If $\nu$ is a unit normal to $\Sigma$, then $(\nu,-\nu\cdot\omega)$ is normal to this cone. When we pair it with second derivatives along $\Sigma$, we get $r$ times the second fundamental form of $\Sigma$, while the radial direction lies in the kernel. So the estimate for sections gives the critical reverse square function estimate on $\Sigma$.
+
+\subsection{Lower exponents by spatial projections}\label{sec:lower}
+
+\begin{corollary}\label{cor:lower}
+The estimates of Proposition~\ref{prop:transfer} and the corresponding
+square function estimates for cones and sections hold with both norms
+replaced by $L^r$, $2\le r\le p=2n/(n-1)$, with loss $h^{-\gamma}$
+for every $\gamma>0$. At $r=2$ the constant is uniform in $h$.
+\end{corollary}
+
+The case $r=2$ follows from Plancherel's theorem, and the case $r=p$ is Proposition~\ref{prop:transfer}. In Appendix~\ref{app:plates} we interpolate between them.
+The only additional ingredient is a maximal estimate of Di Plinio and Parissis \cite[Theorem C]{DPP} for averages over plates, with which we bound the projections to the caps, so that we can interpolate on full spaces of families $(f_\theta)$.
+
+This proves Theorem~\ref{thm:main}: parts (a) and (b) are contained in Proposition~\ref{prop:transfer} and Corollary~\ref{cor:lower}, and part (c) follows from the paragraph on hypersurfaces in Section~\ref{sec:sections} together with Corollary~\ref{cor:lower}.
+
+\section{Discussion}\label{sec:discussion}
+
+Three questions remain: what happens when the curvature is not definite, how large the losses at the critical exponent really are, and what is true when the speed of the waves depends on the position. We begin with curvature that is not definite, where the square function estimate fails.
+
+\begin{remark}[Definite curvature cannot be dropped]\label{rem:definite}
+Suppose that the second fundamental form $\mathrm{II}$ of a hypersurface $\Sigma\subset\mathbb R^n$ is not definite at some interior
+point. Then the estimate in Theorem~\ref{thm:main}(c) fails for every $r>2$. To see this,
+we write $\Sigma$ near this point as a graph $\xi_n=\psi(\xi')$ with $\psi(0)=0$ and
+$\nabla\psi(0)=0$. There is a unit vector $w$ with $\mathrm{II}(w,w)=0$, and hence
+$\psi(tw)=O(|t|^3)$. So for $|t|\le ch^{1/3}$ the points $(tw,0)$ lie within $O(h)$ of $\Sigma$. We take
+$N\sim h^{-1/6}$ caps with centers over $t_j=j\sqrt h$, $1\le j\le N$, and put
+\[
+ f_j(x)=e^{it_jw\cdot x'}\Phi(x),
+\]
+where $\Phi\ne0$ is a Schwartz function whose Fourier transform is a fixed bump rescaled to the box $|\xi'|\le ch^{2/3}$, $|\xi_n|\le ch$. Since
+$|\nabla\psi|\lesssim h^{1/3}$ at the centers, the Fourier transform of $f_j$ is supported in the $j$th cap. The square
+function is $N^{1/2}|\Phi|$. The sum is $\Phi$ times a Dirichlet kernel with $N$ terms in the variable $\sqrt h\,w\cdot x'$, whose period
+$2\pi h^{-1/2}$ is much shorter than the scale $h^{-2/3}$ on which $\Phi$ varies. Therefore
+\[
+ \Big\|\sum_jf_j\Big\|_r\ge cN^{1-1/r}\|\Phi\|_r
+ =cN^{1/2-1/r}\Big\|\Big(\sum_j|f_j|^2\Big)^{1/2}\Big\|_r ,
+\]
+and $N^{1/2-1/r}$ is a positive power of $1/h$.
+\end{remark}
+
+For the extension operator the situation is different. Stein's conjecture is expected to hold
+whenever all principal curvatures are nonzero.
+
+\begin{question}[Curvatures of both signs]
+Let $\Sigma\subset\mathbb R^n$, $n\ge3$, be a compact hypersurface with nonzero Gaussian curvature whose principal curvatures do not all have the same sign. For which $q>\frac{2n}{n-1}$ is $E_\Sigma$ bounded on the scaling line $q=\frac{n+1}{n-1}a'$?
+\end{question}
+
+On this line the Stein--Tomas range $a\le2$ is known. For the hyperbolic paraboloid in $\mathbb R^3$, Stovall \cite{Stovall} went beyond this range,
+and above the line there are results of Lee \cite{Lee}, Vargas \cite{Vargas} and Kim \cite[Theorem 1.3]{Kim}.
+
+Our argument for the scaling line needs two inputs, the interior of the range and a gain for separated caps. If the curvatures have both signs, separation alone does not always give this gain: on the hyperbolic paraboloid, for example, two distant caps can be connected by a line in the surface, see \cite{Lee,Vargas}.
+
+At the critical exponent itself some loss is unavoidable, at least on round cones. For these cones Temur \cite[Theorem 1 and Proposition 22]{Temur}
+shows that the constant in the square function estimate is at least $c[\log(1/h)]^{1/p}$ and at most $C[\log(1/h)]^{5/p}$. For the round cone in $\mathbb R^3$, where $p=4$, Cushman, Demeter and Wu \cite{CDW} prove that the power $1/p$ is attained, and we expect the same in all dimensions and for all phases.
+
+\begin{conjecture}[Sharp logarithm for square functions]\label{conj:log}
+Let $n\ge2$ and $p=\frac{2n}{n-1}$. For every phase $\varphi$ as in Theorem~\ref{thm:main}, the estimate in part \textup{(b)} holds at $r=p$ with constant
+$C[\log(2/h)]^{1/p}$.
+\end{conjecture}
+
+There is a parallel question for the extension operator. At the corner $a=q=\frac{2n}{n-1}$ it is unbounded, and by a theorem of Beckner,
+Carbery, Semmes and Soria \cite{BCSS} even the restricted weak-type estimate fails for the sphere. The operator is still bounded on every ball of radius $R$. If $\Sigma$ is the boundary of a smooth convex body with positive curvature, Chen shows that its norm there is at least $c(\log R)^{(n-1)/(2n)}$ and, when the boundary is analytic, proves an upper bound with twice this power \cite[Theorem 1.8 and Remark 7.16]{Chen}. For the sphere this upper bound is in \cite[Corollary 9.1]{OAI}, and for the circle an estimate of H\"ormander \cite{Hormander} already gives the smaller power $1/4$, see the remarks after \cite[Corollary 9.1]{OAI}. We expect that the lower bound is sharp in all dimensions.
+
+\begin{conjecture}[Sharp growth at the corner]\label{conj:corner}
+Let $\Sigma\subset\mathbb R^n$, $n\ge3$, be a compact elliptic hypersurface and let $p_c=\frac{2n}{n-1}$. Then for all $R\ge2$ and all balls $B_R$ of radius $R$,
+\[
+ \|E_\Sigma g\|_{L^{p_c}(B_R)}\le C_\Sigma(\log R)^{1/p_c}\|g\|_{L^{p_c}(\Sigma)} .
+\]
+\end{conjecture}
+
+For the sphere this would imply the Kakeya maximal estimate with the power $(n-1)/n$ of the logarithm, and this power cannot be improved \cite[Sections 9.2 and 9.3]{OAI}.
+
+Our method does not give such bounds. It loses small powers of $h$ in the choice of the inner radius $b=h^{1-\epsilon}$, in the comparison with drift, and where we replace the phase by a polynomial.
+
+Finally, our waves propagate in a homogeneous medium. Once the speed depends on the position, the geometry can focus wave packets into thin sets, and then even the local smoothing estimate fails in part of the Euclidean range \cite{MinicozziSogge}.
+
+\begin{question}[Variable coefficients]
+Let $M$ be a compact Riemannian manifold of dimension $n\ge3$. What is the largest $r$ for which the estimate
+in Theorem~\ref{thm:main}(a) holds for the wave group $e^{-it\sqrt{-\Delta_M}}$, with angular
+sectors of width $\sqrt h$ in local coordinates?
+\end{question}
+
+On surfaces, that is for $n=2$, the corresponding estimate with the square function of the wave itself holds at the critical exponent $r=4$ \cite{GLMX}, and with \cite{MSS} also the one with the initial data. The question about higher dimensions is raised in \cite{GLMX}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+
+\section{Proof of Proposition~\ref{prop:current}}\label{app:current}
+
+\emph{Tangency.} The differential of $\Phi=Z-\tau L(P/\tau)$ is
+\[
+ d\Phi=dZ-L(W)d\tau-\nabla L(W)\cdot(dP-Wd\tau).
+\]
+When we insert the components of \eqref{eq:Vv}, we see that it annihilates every $V_v$. Hence
+$(\partial\Phi)A_0=0$, and $A_0=\chi\chi^*$ is positive semidefinite as an outer
+product.
+
+Let $g=g(\Phi/b)$. Since $\Phi$ is holomorphic, the chain
+rule in \cite[(3.3)--(3.4)]{OAI} shows that the quaternionic gradient of $g$
+lies in the image of $(\partial\Phi)^*$ and that its quaternionic Hessian
+is a scalar multiple of $(\partial\Phi)^*\partial\Phi$. Thus
+\[
+ A_0^{\mathbb R}\nabla g=0,\qquad A_0^{\mathbb R}:D^2g=0 .
+\]
+If we differentiate the first identity, contract, and use the second one, we also get
+$(\operatorname{div}A_0^{\mathbb R})\cdot\nabla g=0$. Both product
+rules in the proposition follow from these three identities, including the one with two derivatives.
+
+\smallskip\emph{A frozen frame.}
+We compute the defects in a frame that is frozen at the evaluation point.
+Let $s_0$ be the value of $s$ there, and freeze $\delta=(h/s_0)^{1/2}$,
+$q_0=\nabla f(v_0)$, $L_0=L(q_0)$ and $J=H(v_0)^{1/2}$. We define a real matrix
+$\Lambda$ by
+\[
+ \Lambda(t,x,z)=\big(t,\ q_0t+\delta Jx,\
+              L_0t-\delta v_0\cdot Jx+\delta^2 z\big)
+\]
+and change variables by $s_0\Lambda$ in each of the three slots, including the
+real spacetime slot. The new variables have tildes. Set
+\[
+ y=\delta^{-1}J(v-v_0),\qquad
+ \widetilde f(y)=
+ \delta^{-2}\big(f(v_0+\delta J^{-1}y)-f(v_0)
+                       -\delta q_0\cdot J^{-1}y\big).
+\]
+The transformed physical phase is exactly
+$k(-\widetilde T\widetilde f(y)+\widetilde X'\cdot y+\widetilde X_n)$,
+since $s_0\delta^2=h$. For the auxiliary variables we find
+\begin{align*}
+ W&=q_0+\delta J\widetilde W,\qquad \widetilde W=\widetilde P/\widetilde\tau,
+ & \widetilde s&=s/s_0,\\
+ \widetilde L(w)&=\delta^{-2}\big(L(q_0+\delta Jw)-L_0+
+                           \delta v_0\cdot Jw\big),
+ & \Phi&=h\big(\widetilde Z-\widetilde\tau\widetilde L(\widetilde W)\big).
+\end{align*}
+A direct computation shows that $\widetilde L$ is related to
+$\widetilde f$ as $L$ is to $f$, so it is the negative Legendre transform of $\widetilde f$ on the chart. Let $\widetilde V,\widetilde m$ be defined
+by \eqref{eq:Vv}--\eqref{eq:mv} for this phase and the frequency $(k,y)$. Then
+\[
+ V_v=\Lambda\widetilde V_y,\qquad
+ m_{\kappa,v}=(hs_0)^{-d/2}\widetilde m_{k,y},
+\]
+where the second formula uses $D^2\widetilde f=J^{-1}H(v)J^{-1}$.
+The unit $e$ is unchanged. The real tensor therefore transforms by
+\[
+ A_0^{\mathbb R}=(hs_0)^{-d}\mathcal K\widetilde A_0^{\mathbb R}\mathcal K^t,
+ \qquad \mathcal K=\Lambda\otimes I_3 ,
+\]
+and the coordinate derivative transforms
+by $s_0^{-1}\mathcal K^{-t}$. Each contracted index cancels a matrix.
+For the single divergence, the three remaining time rows of $\mathcal K$
+are the original time rows of the identity. Consequently
+\[
+ s_0^j\mathcal D_j A_0=(hs_0)^{-d}\widetilde{\mathcal D}_j\widetilde A_0
+ \quad (j=1,2)
+\]
+at the chosen point. The change
+of variables is linear and constant throughout the differentiation.
+
+\smallskip\emph{Localization.}
+It remains to study the normalized expressions at $|\widetilde\tau|=1$.
+We take smooth cutoffs to $|v-v_0|,|v'-v_0|,|\operatorname{Im}W|\le
+2\delta\ell$ that equal one where these quantities are at most $\delta\ell$. We apply these cutoffs
+to the symbols that result from the differentiation. Where one of them differs from one,
+one of the two Gaussian factors is $O(\exp(-c\ell^2))$ by
+uniform ellipticity and $k\asymp1$. All coefficients, Gaussian prefactors
+and differentiated multipliers through order two cost at most a fixed
+power of $h^{-1}$. There are $O(h^{-n})$ modes, so by Cauchy--Schwarz the discarded
+part is $O_N(h^N)$ for every $N$. This remains true if we change each coefficient by a
+factor of modulus one.
+
+\smallskip\emph{Comparison with the quadratic phase.}
+On the retained set we have $|y|,|y'|,|\widetilde W|\lesssim \ell$.
+Taylor's formula at the origin gives, in each fixed norm of derivatives,
+\[
+ \widetilde f(y)=|y|^2/2+O_M(\delta(1+\ell)^{C_M}),\qquad
+ \widetilde L(w)=-w\cdot w/2+O_M(\delta(1+\ell)^{C_M}).
+\]
+The second estimate uses the uniform holomorphic chart.
+
+We have to make sure that
+these estimates still apply after the Gaussian factors are removed. For this we
+expand each differentiated pair by the product rule and leave its two
+undifferentiated scalar modes $\widetilde B=\widetilde m\widetilde U$ at the evaluation
+point as independent complex numbers. For a physical derivative
+in slot $\mu$, put $\pi=k(-\widetilde f(y),y,1)$. Then
+\[
+ \partial_\mu\widetilde B=i\pi_\mu\widetilde B,\qquad
+ \partial_\mu\overline{\widetilde B}=-i\pi_\mu\overline{\widetilde B}.
+\]
+In particular, the factor inside the embedding in the column
+has the negative sign. On the adjoint row we take the quaternionic
+adjoint of the differentiated column, which reverses the order of
+the factors. Auxiliary derivatives of the amplitudes
+contribute derivatives of $\log\widetilde m$ and their products.
+The remaining derivatives fall on $\widetilde V$ and on
+$\widetilde\tau/|\widetilde\tau|$. The resulting real bilinear coefficients
+are therefore smooth expressions of polynomial growth, and all their frequency derivatives have the same
+property. The only quantities that are inverted in them
+are radial variables, $|\widetilde\tau|$, $\widetilde\tau$ and the
+uniformly positive Hessian of $\widetilde f$. If we replace both normalized
+functions by their quadratic parts, each coefficient changes in $C^M$
+by $O_M(\delta(1+\ell)^{C_M})$.
+
+The sum \eqref{eq:pair-defect} does not change when we symmetrize its coefficient in the two input slots, and we do this first.
+For the quadratic parts the symmetrized real bilinear coefficient vanishes
+identically, because the current of \cite[Proposition 2.2]{OAI} has
+zero column divergences for every finite sum with arbitrary complex
+amplitudes. We polarize this identity and its divergence at the evaluation
+point, where the two scalar values are arbitrary because both Gaussian
+weights are positive. Finally the factor $(hs_0)^{-d}$
+is absorbed into the two original $B$ factors, and $J,J^{-1}$ are
+uniformly bounded. Smooth radial cutoffs that equal one on the frequency
+support complete the claimed extension of the symbols.\qed
+
+\section{Proof of Proposition~\ref{prop:averaging}}\label{app:averaging}
+
+For the first bound we need the norm on $L^p$ of the multiplier $e^{ia\cdot v}$.
+We localize it by a fixed smooth cutoff in $\eta=h\xi$
+that equals one on the input patch and is supported where $\eta_n>0$.
+After a rotation of the first $d$ coordinates the phase becomes
+$|a|\eta_1/\eta_n$, so only two coordinates incur a derivative
+cost. Let $K_a$ be the Euclidean inverse Fourier kernel in the
+scaled variables, and set
+\[
+ Y=\big(X_1/\langle a\rangle,X_2,\ldots,X_{n-1},X_n/\langle a\rangle\big).
+\]
+Plancherel applied to derivatives of the symbol gives
+$\|\langle Y\rangle^{n+1}K_a(X)\|_2\lesssim 1$. Since
+$\|\langle Y\rangle^{-n-1}\|_2\lesssim\langle a\rangle$, it follows from Cauchy--Schwarz that $\|K_a\|_1\lesssim\langle a\rangle$, and neither rescaling nor periodizing increases this $L^1$ bound. We then interpolate the resulting $L^\infty$ bound with the uniform $L^2$ bound and obtain
+\[
+ \|f_a\|_p\lesssim\langle a\rangle^{1-2/p}\|f\|_p=\langle a\rangle^{1/n}\|f\|_p .
+\]
+In polar coordinates, the part of the integral of $\|f_a\|_p^2$ with $|a|\ge1$ is
+at most a constant times $\|f\|_p^2$ times
+\[
+ \int_1^\infty t^{2/n-\beta-1}\langle h^2t\rangle^{-4}\,dt .
+\]
+This integral is bounded for $n\ge3$ and $O_\rho(h^{-2\rho})$ for $n=2$.
+Together with Minkowski's inequality this proves \eqref{eq:angular-input}.
+The lower bound for $\mathcal M_h[f]$ comes from the atom of $\nu_h$.
+
+For the second assertion we define
+$K_\delta(y)=\delta^d\langle\delta y\rangle^{-N}$ and claim that
+\begin{equation}\label{eq:angular-Schur}
+   (K_\delta*\nu_h)(x)\lesssim_\rho \delta^{-\beta}w_h(x).
+\end{equation}
+Since $\langle x\rangle\le\delta^{-1}\langle\delta x\rangle$,
+$h^2\le\delta$ and $N>d+\beta+4$, we have
+$K_\delta(x)\lesssim\delta^{-\beta}w_h(x)$, which treats the atom.
+For the rest of $\nu_h$ we split the convolution integral. Where $|a|\le |x|/2$ we use
+$K_\delta(x-a)\lesssim K_\delta(x)$ and the bounded mass of $\nu_h$. Where
+$|a|>|x|/2$ we use $w_h(a)\lesssim w_h(x)$ and $\|K_\delta\|_1\lesssim 1$. This proves the
+claim.
+
+Next we write the double sum as an integral
+of separated products, by Fourier inversion of $D$. Let $(t,y)$ be the dual
+variables to $(k,v)$, and $(\widetilde t,\widetilde y)$ those to
+$(\widetilde k,\widetilde v)$. The coefficient of the integral is bounded by
+\[
+ C A R^{2d}
+ K_\delta(y)\langle t\rangle^{-N}
+ K_\delta(\widetilde y)\langle\widetilde t\rangle^{-N}.
+\]
+To see this, we apply $(1-\Delta_{k,u})^N$ and its counterpart in the
+other pair before integration, and use the volume of the support in the
+rescaled variables and the two Jacobians $\delta^d$.
+The first modulated factor has modulus
+$|U_{a+y}(X+ht e_n)|$, with both shifts reversed for a conjugated
+factor. The majorants are even, so the same bounds apply to
+either sign. Up to the factor $C A R^{2d}$, the absolute value of the double sum is therefore bounded
+by the product of two expressions of the form
+\[
+ \iint K_\delta(y)\langle t\rangle^{-N}
+                   |U_{a+y}(X+ht e_n)|\,dy\,dt .
+\]
+By Cauchy--Schwarz, the square of this expression is at most a constant times the same
+integral with the modulus squared. We integrate in $a$ against $\nu_h$ and control the angular shifts
+by \eqref{eq:angular-Schur}. The radial
+shifts cost only
+\[
+ J_h(X+ht e_n)\lesssim \langle t\rangle^M J_h(X),
+\]
+term by term on the lattice, and $N>M+1$. Hence the square,
+averaged with $d\nu_h$ and $J_h$, is bounded by
+$C\delta^{-\beta}\mathcal M_h[U]$. Now \eqref{eq:angular-error} follows when we apply
+Cauchy--Schwarz to the two factors in these same measures.\qed
+
+\section{Proof of Lemma~\ref{lem:drift}}\label{app:drift}
+
+Both bounds follow when we insert a suitable function $\eta$ into \eqref{eq:weak-drift}.
+Our test functions are nonnegative, Lipschitz and compactly supported. Apart from the corner of a positive part
+they have bounded second derivatives. They are admissible, because
+we can mollify them by nonnegative kernels and integrate against the smooth function $F$ on
+their compact supports. The corner of a positive part contributes a nonnegative
+measure to the Laplacian, which only helps.
+
+\emph{Proof of \eqref{eq:driftout}.} We take $\eta$ to be the product of
+\[
+ g(s)=\big(s^\alpha-(3b/2)^\alpha\big)_+,
+\]
+a smooth nonnegative cutoff in $s$ that equals
+one up to $s_*$ and zero from $2s_*$ onward, and
+$w(T)=\cos^2(\pi T/4)$ on $[-2,2]$, extended by zero.
+With $c=\pi^2/8$ we have $w''=c(1-2w)$ inside the interval, and
+$|w'|\le C_0\sqrt w$. For $3b/2<s<s_*$ the Laplacian is
+\[
+ \Delta\eta=\alpha^2 s^{\alpha-2}w+cg(1-2w).
+\]
+We choose $s_*$ so small that $2cg w\le(\alpha^2/4)s^{\alpha-2}w$. On
+the right side of \eqref{eq:weak-drift}, the radial part of $s^{-1}|\nabla\eta|$ together with
+$s^{-2}\eta$ is at most $(1+\alpha)s^{\alpha-2}w$. The time derivative
+divided by $s$ is at most $C_0(g+s^{\alpha-2}w)$ by Young's
+inequality, since $g\le s^\alpha$. For small $\zeta$ we conclude that
+\[
+ \Delta\eta-\zeta\big(s^{-1}|\nabla\eta|+s^{-2}\eta\big)
+ \ge c_\alpha s^{\alpha-2}w
+ \qquad(3b/2<s<s_*).
+\]
+All negative contributions come from $\mathcal A$ and
+are bounded there by a constant. Hence
+\[
+ \int_{3b/2<s<s_*}F s^{\alpha-2}w\lesssim_\alpha\int_{\mathcal A}F,
+\]
+and \eqref{eq:driftout} follows, because $s^{\alpha-2}w\gtrsim b^{\alpha-2}$ when $2b<s<3b$ and
+$|T|\le1$.
+
+\emph{Proof of \eqref{eq:driftin}.} Let $l=1+8\alpha$ and $B=3b/2$. For $R<3$ we use
+\[
+ \eta=\big[s^\alpha R^{-l}(t^2-m)\big]_+,\qquad
+ t=1-(R/3)^l,\quad m=(B/s)^\alpha ,
+\]
+extended by zero. Its support stays away from $s=b$
+and $R=3$ for each $b>0$. On the set where $\eta>0$ we write $r=s/R$. In units of
+$s^{\alpha-2}R^{-l}$ the Laplacian of $\eta$ there is
+\[
+ \alpha^2t^2+l\alpha r^2(6-8m)+l(l+1+2\alpha)r^2(1-t)^2.
+\]
+This follows when we expand
+$R^{-l}t^2=R^{-l}-2\cdot3^{-l}+3^{-2l}R^l$, note that $s^\alpha m$ is constant, and use
+$\Delta R^a=a(a+1)R^{a-2}$ in three dimensions.
+In the same units $s^{-2}\eta+s^{-1}|\nabla\eta|$ is bounded by
+$(1+\alpha)t^2+3lr t$.
+
+We compare the two expressions. If $m\le1/2$, then $6-8m\ge2$ and the Laplacian dominates
+$c_\alpha(t^2+r^2)$ in these units. If $m>1/2$, then
+$t^2>m>1/2$ and $s<2^{1/\alpha}B$. In that case $r$ is small for $R>Cb$ when $C$ is
+sufficiently large, and the same lower bound holds. For small $\zeta$ the
+difference
+$\Delta\eta-\zeta(s^{-1}|\nabla\eta|+s^{-2}\eta)$ is therefore nonnegative for $R>Cb$.
+For small $b$ all of $\mathcal A$ lies in the set where $\eta>0$, and there the difference is
+bounded below by a positive constant. Inside $R\le Cb$
+its negative part has size at most $C_\alpha b^{\alpha-2-l}$
+on a set of volume $O_\alpha(b^3)$. Altogether
+\[
+ \int_{\mathcal A}F\lesssim_\alpha b^{1+\alpha-l}\sup_{\{s>b,\,R\le Cb\}}F ,
+\]
+and $1+\alpha-l=-7\alpha$. Since $b^{-7\alpha}\le b^{-8\alpha}$, this proves
+\eqref{eq:driftin}.\qed
+
+\section{Error terms and boundary flux}\label{app:energy}
+
+In this appendix we prove \eqref{eq:relerr} and \eqref{eq:flux} and verify the signs in \eqref{eq:adjoint-identity}. The notation is that of Section~\ref{sec:energy}.
+
+\smallskip\emph{Proof of \eqref{eq:relerr}.} The regularizer $h^{50n}\mathcal C(\mathcal H r)$ has zero divergence, and by exact tangency the cutoff $\varpi$ factors out of the differentiated expression. We apply \eqref{eq:angular-error} to the modes in \eqref{eq:pair-defect}, with $R=\log(1/h)$ and with their spatial exponentials taken out of the coefficients; the squared density on the right is the averaged time entry before the cutoff, so we can multiply back by $\varpi$ and sum over $\theta$ in the diagonal case. The discarded errors remain smaller
+than every power of $h$. Indeed there are $O(h^{-d/2})$
+pieces by separation, and the sum of their $L^2$ norms is $O(h^{-d/4})$.
+Any change of normalization or merging of repeated frequencies therefore
+costs at most a fixed power, which the shared regularizer absorbs.
+
+On the wall $r=0$, wherever $\varpi$ is nonzero, we have $|W|\ge\sqrt3 w_0/2$.
+The centers $\nabla f(v)$ tend uniformly to zero. Hence on $r=0$
+\[
+ \|A_w\|=O_N(h^N)\qquad\text{for all }N,
+\]
+since $s/h\ge h^{-\epsilon}$.
+For later use we also note that $\mu\le C h^{-5n}$ everywhere. The sum of the absolute
+Fourier coefficients is $O(h^{-n/2-d/4})$ by the lattice count and
+Cauchy--Schwarz, $m_{\kappa,v}\lesssim h^{-d}$, and the added time
+entry is controlled by \eqref{eq:fiber-bounds} and the factor $h^{50n}$.
+In particular $\mu^{1/d}\le\lambda$ for sufficiently small $h$.
+
+\smallskip\emph{Signs in \eqref{eq:adjoint-identity}.} We integrate
+$\int\eta A^{\mathbb R}:D^2 u$ by parts twice on the full moving domain.
+The boundary term is $\int\eta\,\mathcal W$, since $u=0$ on the wall and the
+cofactor annihilates $\mathcal G r$. The interior integral is
+\[
+ \int u(\mu\Delta\eta+2\mathfrak d_z\cdot\nabla\eta+\eta\operatorname{div}\mathfrak d).
+\]
+Since $A:B=0$, the Schur complement gives
+\[
+ A:\mathcal H u=A:\Xi+\lambda^{-1}\det\mathcal H(B_0+u).
+\]
+The last determinant is canceled by the Laplacian of the second
+term defining $F$, exactly as in \cite[Proposition 4.2]{OAI}. To see this, one
+differentiates the determinant along $B_0+t u$ and integrates by parts
+with its divergence-free cofactor. On $(\mathcal G r)^\perp$
+the form agrees with $B+t(u/r)\mathcal H r$. Its restriction has
+the common null line of $J$, so this boundary contribution is zero.
+
+\smallskip\emph{Proof of \eqref{eq:flux}.} We compare $u$ with two barriers. For small $h$, the function $h^{-10n}r$ has spatial determinant, after
+adding $B_Y$, larger than $\lambda\mu$, by
+\eqref{eq:fiber-bounds} and the rank-one background. Hence
+\[
+ 0\le u/r\le h^{-10n}.
+\]
+For a lower bound on $|u|$ we consider a fixed small ball in $(W,Q)$
+about zero. There the spatial ball of radius $c h$ about any point $Y_0$ lies
+inside the fiber. On this ball the barrier
+$c' h^{50n/d}(|Y-Y_0|^2-c^2h^2)$ has determinant, after
+adding $B_Y$, at most $\lambda\mu$ for a small fixed $c'$, since
+$\mathcal H_Y |Y-Y_0|^2=6I$. By comparison
+\[
+ -u(Y_0)\gtrsim h^{2+50n/d}.
+\]
+Together with \eqref{eq:Fsize} and the
+volume of the fiber this gives a uniform polynomial lower bound for $F$. On the other hand
+$\mathcal G r=O(b^{-1})$ on the wall, so $\mathcal W=O_N(h^N)F$ for all
+$N$.
+
+\section{Proof of Lemma~\ref{lem:comparison}, continued}\label{app:comparison}
+
+We prove \eqref{eq:initial} and \eqref{eq:final}. The notation is that of Section~\ref{sec:compare}.
+
+\emph{Proof of \eqref{eq:initial}.} Set $\sigma=s/h$ and write $G_{\theta,a}$
+for the angular modulation of $G_\theta$. Define $P_*$ by
+\[
+ P_*^d=J_{C_*s}*_X\int\sum_\theta |G_{\theta,a}(T)|^2\,d\nu_h(a)
+\]
+for a fixed large $C_*$. On the fixed torus we have $P_*^d\gtrsim h^{n+4}$, which follows from
+the atom, the normalization, and the nearest period of the kernel.
+We also have $|\nabla_X^j P_*|\lesssim (C_*s)^{-j}P_*$ for $j=1,2$, as we see by
+differentiating the kernel and then taking the root.
+We claim that
+\[
+ \mu_d\lesssim s^{-2d}\sigma^{m_n}P_*^d,\qquad
+ 0\le u/r\lesssim \sigma^{m'_n}P_* ,
+\]
+where $u$ is the diagonal potential.
+
+For the first part of the claim we
+multiply the Gaussian by a fixed smooth cutoff to the scaled frequency
+patch. By the chain rule, its derivatives in $\xi h$ through order $M=2n+4$ are at most
+$C(hs)^{-d/2}\sigma^M$. We integrate by parts and
+periodize, and find that the absolute kernel is
+bounded by this constant times $J_h$. After squaring by Jensen's inequality we use
+\[
+ J_h*J_h\lesssim J_h\lesssim(C_*s/h)^n J_{C_*s}.
+\]
+The convolution bound follows by splitting the Euclidean convolution
+according to which argument has length at least half the output length,
+and then periodizing. The regularizer is absorbed by the lower bound
+on $P_*^d$.
+
+For the second part we show that
+\[
+ \mathcal H_Y(rP_*)\ge \tfrac12P_*\mathcal H_Y r\qquad\text{for large }C_*.
+\]
+The term with two derivatives on $P_*$ costs $O((C_*s)^{-2}P_*)$ in operator norm.
+The mixed terms are bounded as forms in absolute value by
+$\tfrac14 P_*\mathcal H_Yr+C(C_*s)^{-2}P_* I$, by
+\eqref{eq:fiber-bounds}. If we add $B_Y$ to the Hessian of
+$C'\sigma^{m'_n}rP_*$, we obtain a determinant of at least
+$c\lambda(C'\sigma^{m'_n} s^{-2}P_*)^d$. We choose $m'_n$ and $C'$
+large and compare with the Dirichlet solution as in
+\cite[Section 5]{OAI}. This proves the claim.
+
+The fiber volume and \eqref{eq:Fsize} now give
+\[
+ F_d\lesssim b^2\sigma^{m''_n}\int P_*^{d+1}\,dX .
+\]
+We still have to bound this integral by the initial data. The squared angular estimate \eqref{eq:angular-input} also holds
+with a sum of squares over $\theta$ on both sides. To see this, we apply the
+scalar $L^p$ multiplier bound for each $a$ to sums with random signs,
+use Khintchine's inequality, and then integrate using Minkowski's inequality.
+The time multiplier restricted to the fixed chart has an integrable
+kernel of norm at most $C(1+|T|/h)^M$ by the same derivative estimate, and
+it acts on the vector $(g_\theta)$ with this bound. Since $p=2(d+1)/d$ and
+$\sigma,1+|T|/h\lesssim_C h^{-\epsilon}$, we obtain
+\eqref{eq:initial}.
+
+\emph{Proof of \eqref{eq:final}.} We use centers with $|W|\le h^\epsilon$ and
+$|Q|\le 1/400$. A spatial ball of radius $c h$ in the fiber about such a center stays
+within $|W|\le 2h^\epsilon$, $|Q|\le1/100$, since $h/b=h^\epsilon$.
+On this enlarged center set the Gaussian exponent is bounded on the
+data, and also on a slope cutoff of width $C' h^\epsilon$ that contains the
+data. The inverse symbol with that cutoff has derivatives through order $M$
+bounded by $C(hs)^{d/2}h^{-O_n(\epsilon)}$. We may therefore invert the time row
+for the atom $a=0$. By the same kernel estimate and Jensen's inequality,
+throughout the ball centered at $(X,P,Z)$ we have
+\[
+ \mu_c\ge m_X=c_1(hs)^{-d}h^{m_n\epsilon}|G(T,X)|^2
+\]
+for a sufficiently large dimensional $m_n$. Here the inversion
+is at the center's real coordinate for each choice of imaginary
+coordinates in the ball, and translations by $O(h)$ change $J_h$
+by at most a constant factor. We compare with the quadratic barrier
+$c_2m_X^{1/d}(|Y-Y_0|^2-c^2h^2)$ as in Appendix~\ref{app:energy} and find
+\[
+ -u(Y_0)\gtrsim h^2m_X^{1/d},
+\]
+since $m_X^{1/d}\le\lambda$.
+It remains to integrate $(-u)\mu_c$ over the centers and to apply \eqref{eq:Fsize}.
+The imaginary volume of the centers is comparable to $b^2s^{2d}h^{2d\epsilon}$. We have $1+1/d=p/2$ and
+$dp/2=n$. Apart from the factor $b^2$ and powers $h^{O_n(\epsilon)}$, the powers of $h$ and $s$ therefore combine to
+\[
+ h^2s^{2d}(hs)^{-d p/2}=\sigma^{n-2}\ge1 .
+\]
+This proves \eqref{eq:final}.\qed
+
+\section{Proof of Proposition~\ref{prop:transfer}}\label{app:transfer}
+
+\subsection{Removing the spatial period}
+We retain the cap supports by a common band-limited spatial cutoff.
+Choose a fixed smooth compactly supported function $\psi$ in the
+scaled annulus that equals one on a neighborhood of the scaled spatial
+patch. The kernel $K_h$ of $U(t)\psi(hD)$ satisfies, for $|t|\le1$,
+\begin{equation}\label{eq:kernel-away}
+ |K_h(t,X)|\lesssim h^{-n},\qquad
+ |K_h(t,X)|\lesssim_A h^A\langle X\rangle^{-A}
+                \quad (|X|\ge R_0).
+\end{equation}
+For the second bound we take $R_0>2+2\sup_{\operatorname{supp}\psi}|\nabla\varphi|$
+and integrate by parts in the scaled frequency, where the gradient
+of $X\cdot\eta-t\varphi(\eta)$ has size at least $|X|/2$.
+
+We tile space by unit cubes $Q$ centered at $z\in\mathbb Z^n$.
+For the estimate on $Q$ we translate its center to zero and write
+$F_\theta(X)=f_\theta(z+X)$ and $F=\sum_\theta F_\theta$.
+For fixed $B>2n$ set
+\[
+ N_z=\|\langle X\rangle^{-B}S((F_\theta)_\theta)(X)\|_p .
+\]
+Then $\sum_z N_z^p\lesssim\|S(f)\|_p^p$, and
+$\|\langle X\rangle^{-B}F\|_p\lesssim h^{-d/4}N_z$ by packing.
+Let $\chi$ be a smooth function that equals one within distance $2R_0$ of the
+centered cube and is supported in a fixed larger ball. We use a fixed
+torus with side length $L$ so large that this ball lies in the
+central half of its fundamental cube and all nonzero $L\mathbb Z^n$
+translates of the centered unit cube have distance at least $2R_0$
+from the ball.
+
+We cut $\widehat\chi$ off smoothly at radius $h^{-1/3}$ by a dilated
+bump that equals one near zero, and obtain $\chi_h$ in physical space.
+The difference $\chi_h-\chi$ is $O_A(h^A)$ in every fixed Schwartz
+seminorm for every $A$, by rapid decay. Now we periodize
+$\chi_h F_\theta$ on this torus. Its frequencies are lattice samples
+of the Euclidean transform. They lie in fixed enlargements of $P_\theta$,
+since multiplication by $\chi_h$ widens the directions by $O(h^{2/3})$.
+The periodic input square function has $L^p$ norm at most $C N_z$. To see this,
+we apply the triangle inequality in $\ell^2$ and $L^p$ over
+the translates of the fundamental cube and use the uniform rapid decay
+of $\chi_h(X)\langle X\rangle^B$.
+
+By Fourier series, the periodic output is the periodization of
+$K_h*(\chi_h F)$ in space, since $\psi(hD)$
+equals one on the enlarged supports for small $h$.
+We claim that on the centered cube it differs from $U(t)F$ by $O_A(h^A)N_z$,
+uniformly for $|t|\le1$. If we replace $\chi_h$ by $\chi$
+in the periodization, the error is of this size by the bound
+\[
+ \sup_X\sum_{m\in\mathbb Z^n}|K_h(t,X+Lm)|\lesssim h^{-n}
+\]
+and H\"older's inequality with weights. The omitted part $(1-\chi)F$ in the central
+copy and all other copies of $\chi F$ are controlled by the
+second estimate in \eqref{eq:kernel-away}. There we take the power
+larger than $A+B+2n+d$ to absorb the weight, the cap count and
+the lattice sum. This proves the claim. We apply Theorem~\ref{thm:periodic} with arbitrarily
+small loss and sum the $p$-th powers over $Q$. This gives
+\eqref{eq:free-transfer}.
+
+\subsection{Reproduction from a bounded interval}
+Let $P_j^{\rm Leg}$ be the Legendre polynomials, normalized to equal one at the point $1$, and put
+\[
+ H_m(u)=\sum_{j=0}^m \frac{2j+1}{2}
+         P_j^{\rm Leg}(0)P_j^{\rm Leg}(u),\qquad -1\le u\le1 .
+\]
+By orthogonality, integration against $H_m$ reproduces the value at zero of every polynomial
+of degree at most $m$. Since $|P_j^{\rm Leg}|\le1$
+on this interval, we have $\|H_m\|_\infty\le(m+1)^2$.
+For $m=\lceil\log(1/h)\rceil$ define
+\[
+ r_m(v)=1-\int_{-1}^1 H_m(u)e^{-iuv}\,du.
+\]
+On $|v|\le 2C_0+1$, for each fixed $J$ and $m\ge J$,
+\[
+ \max_{0\le j\le J}|r_m^{(j)}(v)|
+ \ \lesssim_{J,C_0}\ (m+1)^2
+       \frac{(2C_0+2)^{m+1}}{(m-J+1)!}
+ \ \lesssim_{J,C_0,A} h^A
+\]
+for every $A$. To prove this for the $j$th derivative, we multiply the Taylor polynomial of
+degree $m-j$ of the exponential in $u$ by $(-iu)^j$. The resulting
+polynomial is reproduced exactly, and only the indicated remainder is left.
+
+Write $g=\sum_\theta g_\theta$. With the convention
+$e^{it\lambda}$ for synthesis in time we have
+\begin{equation}\label{eq:bounded-reproduction}
+ g(t)=\int_{-1}^1 H_m(u) U(u)g(t-u)\,du+\mathcal R_h g(t),
+\end{equation}
+where the multiplier of $\mathcal R_h$ is
+$\psi(h\xi)\chi_0(v)r_m(v)$ with $v=\lambda+\varphi(\xi)$. Here
+$\chi_0$ is a smooth cutoff that equals one on $[-C_0,C_0]$ and is supported in $|v|<2C_0+1$.
+This multiplier is supported on a set of volume $O(h^{-n})$.
+Its derivatives through order $2n+4$ are $O_A(h^A)$ for every
+$A$ by homogeneity, since all derivatives of positive order of
+$\varphi$ are bounded there. If we increase the power in the derivative bound and
+integrate by parts, we obtain a kernel whose
+$L^1$ norm is $O_A(h^A)$. For sufficiently small $h$ the last term of
+\eqref{eq:bounded-reproduction} can therefore be absorbed in the left side
+in $L^p$.
+
+For each unit interval $I_j=[j,j+1]$ we substitute $r=t-u$ in
+\eqref{eq:bounded-reproduction}. By Minkowski's inequality and
+\eqref{eq:free-transfer}, the norm of the integral on this slab
+is at most
+\[
+ C_\gamma(m+1)^2 h^{-\gamma/2}
+   \int_{j-1}^{j+2}\|S(g)(\cdot,r)\|_{L^p_X}\,dr .
+\]
+Here for each $r$ the output times obey $|t-r|\le1$, and the data
+are the actual spatial slices $(g_\theta(\cdot,r))_\theta$.
+By H\"older's inequality and bounded overlap we can sum the $p$-th powers over $j$. The remaining loss absorbs the
+logarithms, and this proves \eqref{eq:sector-transfer}.
+When $h$ is bounded away from zero, both assertions follow from the
+bounded cap count and smooth compact frequency localization.\qed
+
+\section{Lower exponents}\label{app:plates}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lower}]
+We interpolate on spatial initial data, before we apply \eqref{eq:bounded-reproduction}.
+In this way the only maximal estimate that we need is a spatial one for
+plates of codimension one, and not one for space-time wave packets. For a unit
+vector $\omega$ and $0<\delta\le1$ let $A_{\omega,\delta}$ be the uniform probability density on
+the plate $\{|x|\le 1,\ |x\cdot\omega|\le\delta\}$. By a theorem of Di Plinio and Parissis \cite[Theorem C]{DPP}, the maximal operator over all such plates has norm $O(\log(2/\delta))$ on $L^2$. On $L^\infty$ its norm is at most one, and interpolation gives
+\begin{equation}\label{eq:plates}
+ \big\|\max_\omega|A_{\omega,\delta}*F|\big\|_{L^n(\mathbb R^n)}
+ \le C_n\log(2/\delta)\,\|F\|_{L^n(\mathbb R^n)}
+\end{equation}
+for every finite set of directions $\omega$.
+
+\emph{Projections to caps.}
+We take smooth multipliers $\Pi_\theta$ that equal one on $P_\theta$
+and are supported on fixed enlargements. Smooth cutoffs of
+$h\xi\cdot\omega_\theta$ to a compact interval away from zero and
+of $\sqrt h\,\operatorname{proj}_{\omega_\theta^\perp}\xi$ to a fixed
+ball suffice. Their kernels have absolute values bounded by
+\[
+ W_\theta(X)=C_M h^{-(n+1)/2}
+ \big(1+|X|/\sqrt h+|X\cdot\omega_\theta|/h\big)^{-M}
+\]
+for arbitrarily large fixed $M$. By dyadic dilation these functions are
+majorized by a summable series of probability plate kernels with
+aspect ratio $\delta=\sqrt h$ and radii $2^j\sqrt h$, $j\ge0$,
+with weights $C_M2^{-j(M-n)}$. By \eqref{eq:plates}, the maximal
+function of the $W_\theta$ is bounded on $L^n$ with norm $O(\log(2/h))$. Since $(p/2)'=n$, Cauchy--Schwarz and
+duality give
+\[
+ \Big\|\sum_\theta|\Pi_\theta f_\theta|^2\Big\|_{p/2}
+ \lesssim\Big\|\sum_\theta W_\theta*|f_\theta|^2\Big\|_{p/2}
+ \lesssim \log(2/h)\|S(f)\|_p^2 .
+\]
+
+\emph{Interpolation.}
+By \eqref{eq:free-transfer}, the map $(f_\theta)\mapsto\sum_\theta U(t)\Pi_\theta f_\theta$ is therefore bounded from the
+full space $L^p(\ell^2)$ of inputs to $L^p$ on the unit time range,
+with arbitrarily small power loss.
+At exponent two the corresponding uniform bound follows from
+Plancherel and bounded overlap. We interpolate on these full spaces
+and then restrict to the original supports. The proof in Appendix~\ref{app:transfer} from
+\eqref{eq:bounded-reproduction} onward applies verbatim at each
+intermediate exponent, and the power loss absorbs the logarithmic
+factors. At exponent two we use Plancherel directly also
+for the sectors and sections.
+\end{proof}
+
+\section{Necessity of the condition on the Lorentz indices}\label{app:lorentz}
+
+We prove that $u\le w$ is necessary in Theorem~\ref{thm:knapp} when the patch has nonempty relative interior.
+We superpose caps of many different sizes. Take $J$ disjoint small caps in one interior chart, with centers $\omega_j$ and radii $r_j$ that decrease
+geometrically by a sufficiently large factor. In the case of the cone we also restrict to $1<r<2$. We give each cap a smooth
+nonnegative bump of height $r_j^{-d/a}$ with a plateau of measure comparable
+to that of the cap. The sum of the bumps has $L^{a,u}$ norm $O(J^{1/u})$,
+also after separate modulations, as we see by rearranging the geometric levels.
+
+By Taylor expansion, the output of the $j$th bump has modulus at least $c r_j^{d/a'}$ on a box of volume
+comparable to $r_j^{-d-2}$, with tangential widths
+$c r_j^{-1}$ and normal width $c r_j^{-2}$ in physical space.
+In the case of the cone we also impose $|t+x\cdot\omega_j|<c$, which changes the volume only by a constant. Each unmodulated
+output vanishes at infinity. On the patch this is stationary phase. On
+the cone it follows from the same estimate when $|x|$ is large, and from integration by parts in the radial variable
+when $|t|\gg1+|x|$.
+
+We can translate the output of a bump by a modulation of the bump. On the patch we multiply by $\exp(-ix_j\cdot\omega)$, and on the cone by
+$\exp(-ir(x_j\cdot\omega+t_j))$, which translates by $(x_j,t_j)$. In this way we move the finitely many
+boxes so far apart that the sum of all other
+outputs on each box is at most half its lower bound. The distribution
+function on disjoint geometric height intervals now gives the lower bound
+$cJ^{1/w}$ for the $L^{q,w}$ norm of the output, where we use $d/a'=(d+2)/q$.
+Letting $J\to\infty$ we find $u\le w$.\qed
+
+\begin{thebibliography}{99}
+\bibitem{Barcelo}
+B. Barcel\'o, \emph{On the restriction of the Fourier transform to a conical surface},
+Trans. Amer. Math. Soc. \textbf{292} (1985), no.~1, 321--333.
+\bibitem{BCSS}
+W. Beckner, A. Carbery, S. Semmes and F. Soria, \emph{A note on restriction of the Fourier transform to spheres},
+Bull. London Math. Soc. \textbf{21} (1989), no.~4, 394--398.
+\bibitem{BourgainGuth}
+J. Bourgain and L. Guth, \emph{Bounds on oscillatory integral operators based on multilinear estimates},
+Geom. Funct. Anal. \textbf{21} (2011), no.~6, 1239--1295.
+\bibitem{Bruce}
+B. B. Bruce, \emph{Global restriction estimates for elliptic hyperboloids},
+\href{https://arxiv.org/abs/2008.01005}{arXiv:2008.01005} (2020)
+\bibitem{Carbery}
+A. Carbery, \emph{A remark on reverse Littlewood--Paley, restriction and Kakeya},
+\href{https://arxiv.org/abs/1507.02515}{arXiv:1507.02515} (2015)
+\bibitem{Chen}
+X. Chen, \emph{Critical local smoothing for convex homogeneous phases,
+with applications to Fourier restriction and Bochner--Riesz means},
+preprint, November 4, 2026, \href{https://zenodo.org/records/23965051}{Zenodo 23965051}
+\bibitem{Chung}
+P.-h. Chung, \emph{The sharp Fourier extension estimate for the sphere},
+\href{https://arxiv.org/abs/2611.11060}{arXiv:2611.11060} (2026)
+\bibitem{CDW}
+A. Cushman, C. Demeter and S. Wu, \emph{Diameter-free reverse inequalities and superorthogonality},
+\href{https://arxiv.org/abs/2609.13105}{arXiv:2609.13105} (2026)
+\bibitem{DPP}
+F. Di Plinio and I. Parissis, \emph{Maximal subspace averages},
+Adv. Math. \textbf{410} (2022), Paper No.~108749.
+\bibitem{Fefferman}
+C. Fefferman, \emph{Inequalities for strongly singular convolution operators},
+Acta Math. \textbf{124} (1970), 9--36.
+\bibitem{FeffermanNote}
+C. Fefferman, \emph{A note on spherical summation multipliers},
+Israel J. Math. \textbf{15} (1973), 44--52.
+\bibitem{GLMX}
+C. Gao, B. Liu, C. Miao and Y. Xi, \emph{Square function estimates and local smoothing for Fourier integral operators},
+Proc. Lond. Math. Soc. (3) \textbf{126} (2023), no.~6, 1923--1960.
+\bibitem{GoelCone}
+D. Goel, \emph{Stein's (1979) cone multiplier conjecture is true in every dimension},
+preprint, 2026, \href{https://hexagonmath.org/2612.02023}{hexagon:2612.02023}
+\bibitem{Guth}
+L. Guth, \emph{A restriction estimate using polynomial partitioning},
+J. Amer. Math. Soc. \textbf{29} (2016), no.~2, 371--413.
+\bibitem{GWZ}
+L. Guth, H. Wang and R. Zhang, \emph{A sharp square function estimate for the cone in $\mathbb R^3$},
+Ann. of Math. (2) \textbf{192} (2020), no.~2, 551--581.
+\bibitem{Hickman}
+J. Hickman, \emph{An affine Fourier restriction theorem for conical surfaces},
+\href{https://arxiv.org/abs/1307.3735}{arXiv:1307.3735} (2013)
+\bibitem{Hormander}
+L. H\"ormander, \emph{Oscillatory integrals and multipliers on $FL^p$},
+Ark. Mat. \textbf{11} (1973), 1--11.
+\bibitem{Kim}
+J. Kim, \emph{Some remarks on Fourier restriction estimates},
+\href{https://arxiv.org/abs/1702.01231}{arXiv:1702.01231} (2017)
+\bibitem{Lee}
+S. Lee, \emph{Bilinear restriction estimates for surfaces with curvatures of different signs},
+Trans. Amer. Math. Soc. \textbf{358} (2006), no.~8, 3511--3533.
+\bibitem{LRS}
+S. Lee, K. M. Rogers and A. Seeger, \emph{On space-time estimates for the Schr\"odinger operator},
+J. Math. Pures Appl. (9) \textbf{99} (2013), no.~1, 62--85.
+\bibitem{MinicozziSogge}
+W. P. Minicozzi II and C. D. Sogge, \emph{Negative results for Nikodym maximal functions and related oscillatory integrals in curved space},
+Math. Res. Lett. \textbf{4} (1997), no.~2--3, 221--237.
+\bibitem{MSS}
+G. Mockenhaupt, A. Seeger and C. D. Sogge, \emph{Local smoothing of Fourier integral operators and Carleson--Sj\"olin estimates},
+J. Amer. Math. Soc. \textbf{6} (1993), no.~1, 65--130.
+\bibitem{Nicola}
+F. Nicola, \emph{Slicing surfaces and the Fourier restriction conjecture},
+Proc. Edinb. Math. Soc. (2) \textbf{52} (2009), no.~2, 515--527.
+\bibitem{OAI}
+OpenAI, \emph{Local smoothing for the Euclidean wave equation},
+manuscript, October 25, 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf}{github.com/openai/math}
+\bibitem{OAIsphere}
+OpenAI, \emph{Elliptic capacity propagation and Fourier restriction to the sphere},
+manuscript, September 24, 2026.
+\bibitem{OAIthree}
+OpenAI, \emph{Diagonal Fourier extension for positively curved surfaces in three dimensions},
+manuscript, September 24, 2026.
+
+\bibitem{Shayya}
+B. Shayya, \emph{Weighted restriction estimates using polynomial partitioning},
+Proc. Lond. Math. Soc. (3) \textbf{115} (2017), no.~3, 545--598.
+\bibitem{Sjolin}
+P. Sj\"olin, \emph{Fourier multipliers and estimates of the Fourier transform of measures carried by smooth curves in $\mathbb R^2$},
+Studia Math. \textbf{51} (1974), 169--182.
+\bibitem{Stein}
+E. M. Stein, \emph{Some problems in harmonic analysis}, in: Harmonic Analysis in Euclidean Spaces
+(Williamstown, Mass., 1978), Part 1, Proc. Sympos. Pure Math. \textbf{35}, Amer. Math. Soc., Providence, R.I., 1979, 3--20.
+\bibitem{SteinBook}
+E. M. Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals},
+Princeton Math. Ser. \textbf{43}, Princeton Univ. Press, Princeton, N.J., 1993.
+\bibitem{Stovall}
+B. Stovall, \emph{Scale-invariant Fourier restriction to a hyperbolic surface},
+Anal. PDE \textbf{12} (2019), no.~5, 1215--1224.
+\bibitem{TaoBR}
+T. Tao, \emph{The Bochner--Riesz conjecture implies the restriction conjecture},
+Duke Math. J. \textbf{96} (1999), no.~2, 363--375.
+\bibitem{TaoBilinear}
+T. Tao, \emph{A sharp bilinear restriction estimate for paraboloids},
+Geom. Funct. Anal. \textbf{13} (2003), no.~6, 1359--1384.
+\bibitem{TaoLectures}
+T. Tao, \emph{Recent progress on the restriction conjecture}, lecture notes,
+\href{https://arxiv.org/abs/math/0311181}{arXiv:math/0311181} (2003)
+\bibitem{TVV}
+T. Tao, A. Vargas and L. Vega, \emph{A bilinear approach to the
+restriction and Kakeya conjectures},
+J. Amer. Math. Soc. \textbf{11} (1998), no.~4, 967--1000.
+\bibitem{TemurThree}
+F. Temur, \emph{The elliptic square function estimate in three dimensions},
+preprint, October 8, 2026, \href{https://zenodo.org/records/23261704}{Zenodo 23261704}
+\bibitem{Temur}
+F. Temur, \emph{The square function estimates for cones in arbitrary
+dimensions and elliptic quadrics},
+\href{https://arxiv.org/abs/2611.07085}{arXiv:2611.07085} (2026)
+\bibitem{Tomas}
+P. A. Tomas, \emph{A restriction theorem for the Fourier transform},
+Bull. Amer. Math. Soc. \textbf{81} (1975), 477--478.
+\bibitem{Vargas}
+A. Vargas, \emph{Restriction theorems for a surface with negative curvature},
+Math. Z. \textbf{249} (2005), no.~1, 97--111.
+\bibitem{WangWu}
+H. Wang and S. Wu, \emph{Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities},
+\href{https://arxiv.org/abs/2411.08871}{arXiv:2411.08871} (2024)
+\bibitem{Wolff}
+T. Wolff, \emph{A sharp bilinear cone restriction estimate},
+Ann. of Math. (2) \textbf{153} (2001), no.~3, 661--698.
+\bibitem{Zygmund}
+A. Zygmund, \emph{On Fourier coefficients and transforms of functions of two variables},
+Studia Math. \textbf{50} (1974), 189--201.
+\end{thebibliography}
+\end{document}

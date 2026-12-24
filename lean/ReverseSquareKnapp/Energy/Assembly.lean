@@ -4,7 +4,7 @@ module
 public import ReverseSquareKnapp.Energy.ChartData
 public import ReverseSquareKnapp.Energy.Grouping
 
-/-! # Theorem 2.1 from the periodic Dirichlet problem -/
+/-! # Theorem 3.1 from the periodic Dirichlet problem -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -12,7 +12,7 @@ namespace ReverseSquareKnapp
 open MeasureTheory Set Filter Topology Matrix Complex
 open scoped ENNReal NNReal ContDiff RealInnerProductSpace Quaternion
 
-/-- **Theorem 2.1.** The periodic reverse square function estimate at `p = 2n/(n-1)`, from the periodic
+/-- **Theorem 3.1.** The periodic reverse square function estimate at `p = 2n/(n-1)`, from the periodic
 Dirichlet problem for the Moore determinant. -/
 theorem periodicEstimate {n : ℕ} (hn : 2 ≤ n) (hA1 : PeriodicDirichlet) :
     ∃ Cn, PeriodicEstimate n Cn := by

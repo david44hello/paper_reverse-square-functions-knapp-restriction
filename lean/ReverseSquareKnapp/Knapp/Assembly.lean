@@ -10,7 +10,7 @@ public import ReverseSquareKnapp.Knapp.ConeUpper
 public import ReverseSquareKnapp.Knapp.ConeLimit
 public import ReverseSquareKnapp.Knapp.NecessaryCone
 
-/-! # Theorem 8.1 from its parts -/
+/-! # Theorem 2.1 from its parts -/
 
 @[expose] public section
 

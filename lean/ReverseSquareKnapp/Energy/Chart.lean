@@ -99,7 +99,7 @@ noncomputable def bump (n : ℕ) (h : ℝ) (x : Space n) : ℝ :=
   (∫ y : Space n, (1 + ‖y‖ ^ 2) ^ (-((n : ℝ) + 2)))⁻¹ * h⁻¹ ^ n *
     (1 + ‖h⁻¹ • x‖ ^ 2) ^ (-((n : ℝ) + 2))
 
-/-- The density `w_h(a) = ⟨a⟩^{-d-1+ρ} ⟨h² a⟩^{-4}` of (3.3). -/
+/-- The density `w_h(a) = ⟨a⟩^{-d-1+ρ} ⟨h² a⟩^{-4}` of (4.4). -/
 noncomputable def angularDensity (d : ℕ) (h ρ : ℝ) (a : Space d) : ℝ :=
   (1 + ‖a‖ ^ 2) ^ (-(((d : ℝ) + 1 - ρ) / 2)) * (1 + ‖h ^ 2 • a‖ ^ 2) ^ (-2 : ℝ)
 

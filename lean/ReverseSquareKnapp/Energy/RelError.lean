@@ -4,7 +4,7 @@ module
 public import ReverseSquareKnapp.Energy.Bounds
 public import ReverseSquareKnapp.Energy.RelError.Average
 
-/-! # The relative error (5.2) -/
+/-! # The relative error (6.2) -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -68,8 +68,8 @@ namespace Setup
 
 open CurrentAux BoundsAux RelErrorAux
 
-/-- (5.2): for small `h`, the divergence and the double divergence of the current, multiplied by `|τ|` and `|τ|²`,
-are small relative to its density. -/
+/-- (6.2): for small `h`, the time components of the divergence of the current, multiplied by `|τ|`, and its
+double divergence, multiplied by `|τ|²`, are small relative to its density. -/
 theorem exists_relative_error {d : ℕ} (hd : 1 ≤ d) {P : Params} (hP : P.Valid) :
     ∃ C h₀ : ℝ, 0 < C ∧ 0 < h₀ ∧ h₀ < 1 ∧ ∀ S : Setup d, S.Meets P h₀ →
       ∀ x ∈ regionBody S.times S.wall,

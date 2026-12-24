@@ -128,7 +128,7 @@ theorem exists_card_active_le (d : ℕ) {c : ℝ} (hc : 0 < c) (C₀ : ℝ) {Cv 
         exact inv_anti₀ hh hhs.le
     _ = h⁻¹ ^ (d + 1) := by rw [pow_succ]; ring
 
-/-- The chart estimate for the families of Theorem 2.1 from the estimate for normalized setups: extend
+/-- The chart estimate for the families of Theorem 3.1 from the estimate for normalized setups: extend
 the coefficients by zero to a common frequency set, drop the empty caps, count the remaining caps for
 the mass of the coherent sum, and divide by the `ℓ²` norm of the coefficients. -/
 theorem chartEstimate_of_normalized {d : ℕ} (hd : 1 ≤ d) {Cd : ℝ}

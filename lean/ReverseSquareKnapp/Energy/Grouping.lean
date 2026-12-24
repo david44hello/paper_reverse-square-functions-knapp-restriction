@@ -3,7 +3,7 @@ module
 
 public import ReverseSquareKnapp.Energy.Local
 
-/-! # Section 2: grouping of the caps into angular balls of radius `h^{η/4}` -/
+/-! # Section 3: grouping of the caps into angular balls of radius `h^{η/4}` -/
 @[expose] public section
 
 namespace ReverseSquareKnapp

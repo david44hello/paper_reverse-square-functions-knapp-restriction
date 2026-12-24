@@ -7,7 +7,7 @@ public import ReverseSquareKnapp.Energy.GaussKernel
 public import ReverseSquareKnapp.Energy.Initial.Depth
 public import ReverseSquareKnapp.Energy.Initial.Input
 
-/-! # The upper bound (6.2) of the energy near initial time -/
+/-! # The upper bound (7.2) of the energy near initial time -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -17,7 +17,7 @@ open scoped ENNReal NNReal ContDiff RealInnerProductSpace Quaternion
 
 namespace Setup
 
-/-- (6.2). The exponent `m` depends only on the dimension. -/
+/-- (7.2). The exponent `m` depends only on the dimension. -/
 theorem exists_initial {d : ℕ} (hd : 1 ≤ d) : ∃ m : ℝ, 0 ≤ m ∧ ∀ {P : Params}, P.Valid →
     ∀ CR : ℝ, ∃ C h₀ : ℝ, 0 < C ∧ 0 < h₀ ∧ h₀ < 1 ∧ ∀ S : Setup d, S.Meets P h₀ →
       ∑ j, ∑ ξ ∈ S.Λ, ‖S.c j ξ‖ ^ 2 = 1 → ∀ u, S.IsPotential P u →

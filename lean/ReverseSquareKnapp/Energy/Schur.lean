@@ -3,7 +3,7 @@ module
 
 public import ReverseSquareKnapp.Energy.Chart
 
-/-! # The Schur bound (3.7) for the angular measure -/
+/-! # The Schur bound (B.1) for the angular measure -/
 
 @[expose] public section
 
@@ -205,7 +205,7 @@ lemma shiftKernel_sub_le (N : ℕ) {δ : ℝ} (hδ : 0 < δ) {a b : Space d} (ha
   calc δ ^ d * ((1 + ‖δ • (b - a)‖) ^ N)⁻¹ ≤ δ ^ d * (2 ^ N * ((1 + ‖δ • b‖) ^ N)⁻¹) := by gcongr
     _ = _ := by ring
 
-/-- (3.7) in integrated form: shifts of the modulation at the scale `δ⁻¹` cost `δ^{-(1-ρ)}`. -/
+/-- (B.1) in integrated form: shifts of the modulation at the scale `δ⁻¹` cost `δ^{-(1-ρ)}`. -/
 theorem exists_angular_schur {d : ℕ} (hd : 1 ≤ d) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1 / 4) (N : ℕ)
     (hN : d + 6 ≤ N) : ∃ C : ℝ, 0 < C ∧ ∀ (h δ : ℝ) (G : Space d → ℝ≥0∞), 0 < h → h < 1 →
       h ^ 2 ≤ δ → δ ≤ 1 → Measurable G →

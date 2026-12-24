@@ -70,7 +70,7 @@ noncomputable def unitOf (x : Slot (d + 2)) : ℂ := tauOf x / (‖tauOf x‖ : 
 noncomputable def invForm (f : Space d → ℝ) (v : Space d) (y : CSpace d) : ℝ :=
   (∑ i, ∑ j, star (y i) * (((hessMat f v)⁻¹ i j : ℝ) : ℂ) * y j).re
 
-/-- The Gaussian weight (3.2). -/
+/-- The Gaussian weight (4.2). -/
 noncomputable def gaussWeight (f : Space d → ℝ) (s : ℝ) (W : CSpace d) (ξ : Space (d + 1)) : ℝ :=
   (height ξ / s) ^ ((d : ℝ) / 2) *
     Real.exp (-(height ξ * s / 2) * invForm f (slope ξ) (W - toC (gradient f (slope ξ))))
@@ -81,7 +81,7 @@ noncomputable def modeB (f : Space d → ℝ) (a : Space (d + 1) → ℂ) (x : S
   (gaussWeight f ‖tauOf x‖ (slopeVar x) ξ : ℂ) *
     (a ξ * cexp (I * (⟪posPart (fiberPart x), ξ⟫ - x (0, 0) * chartPhase f ξ : ℝ)))
 
-/-- The column (3.1). -/
+/-- The column (4.1). -/
 noncomputable def liftCol (f : Space d → ℝ) (L : CSpace d → ℂ) (v : Space d) (x : Slot (d + 2)) :
     Fin (d + 2) → ℂ :=
   Fin.cons 1 (Fin.snoc (fun j => (slopeVar x j + (gradient f v j : ℂ)) / 2)

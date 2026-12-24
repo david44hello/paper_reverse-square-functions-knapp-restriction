@@ -273,7 +273,7 @@ lemma vecMulVec_gradQ_slots (u v : Slot m → ℝ) (x : Slot m) (μ ν : Fin m) 
   simp only [Matrix.vecMulVec_apply, Pi.star_apply, gradQ, star_sum, Quaternion.star_smul,
     Finset.sum_mul_sum, smul_mul_smul_comm]
 
-/-- The product rule (3.2) of the Hessian. -/
+/-- The product rule for the quaternionic Hessian. -/
 theorem hessQ_mul {u v : Slot m → ℝ} {x : Slot m} (hu : ContDiffAt ℝ 2 u x)
     (hv : ContDiffAt ℝ 2 v x) :
     hessQ (fun y => u y * v y) x = u x • hessQ v x + v x • hessQ u x +

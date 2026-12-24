@@ -3,7 +3,7 @@ module
 
 public import ReverseSquareKnapp.Energy.FiberAlgebra
 
-/-! # Geometry of the fibers: the bounds (5.1) and the size of the background -/
+/-! # Geometry of the fibers: the bounds (6.1) and the size of the background -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -215,7 +215,7 @@ namespace Setup
 
 open FiberAlg
 
-/-- The bounds (5.1) and the size of the background, with a constant independent of `h`. -/
+/-- The bounds (6.1) and the size of the background, with a constant independent of `h`. -/
 theorem exists_fiber_bounds (hd : 1 ≤ d) {P : Params} (hP : P.Valid) : ∃ C h₀ : ℝ, 1 ≤ C ∧ 0 < h₀ ∧
     ∀ S : Setup d, S.Meets P h₀ → ∀ x ∈ regionBody S.times S.wall,
       QPos (fiberHess S.wall x - (C * ‖tauOf x‖ ^ 2)⁻¹ • (1 : QMat (d + 1))) ∧

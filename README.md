@@ -1,36 +1,33 @@
-# Critical Reverse Square Functions and Knapp-Boundary Fourier Restriction Proven for Positively Curved Hypersurfaces and Cones
+# Stein's (1979) Restriction Conjecture Proven in Its Last Open Case for Positively Curved Hypersurfaces
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-
-- **Master record & proofs (MathPreprints):** https://mathpreprints.org/RDAQF.PZSTG
-- **Current public version:** v3 (December 22, 2026; original v1: December 20, 2026)
-- **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25444070
-- **Zenodo v3 DOI:** https://doi.org/10.5281/zenodo.25523307
-- **Cryptographic timestamp proofs:** https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/main/timestamps
-
-[Read the `v3` paper](paper/reverse_square_functions_knapp_restriction_v3.pdf) · [`v3` LaTeX source](paper/reverse_square_functions_knapp_restriction_v3.tex)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v4` (2026-12-24)  
+**Permanent record:** https://mathpreprints.org/RDAQF.PZSTG  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25586143  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25444070  
+**Hexagon Math:** https://hexagonmath.org/2612.05947
 
 ## Abstract
 
-We prove the critical reverse square function estimate, with arbitrarily small power loss, for every smooth truncated cone with definite transverse curvature and every compact smooth hypersurface with definite second fundamental form. The controlling norm for free waves can be taken on the angular square function of the initial data. In spatial dimension $`n \ge 2`$ the critical exponent is $`2n/(n-1)`$, and the estimates also hold between two and this exponent. We compare coherent and diagonal quaternionic determinant energies using an average over angular modulations to control the divergence errors for smooth phases. Separately, we prove the finite Knapp boundary of Fourier extension for positively curved patches and their entire homogeneous cones. For $`q > 2n/(n-1)`$ finite and $`q = (n+1)a'/(n-1)`$ we obtain the sharp Lorentz range from $`L^{a,u}`$ to $`L^{q,w}`$, namely $`u \le w`$.
+Stein's restriction conjecture predicts how strongly waves spread out when their frequencies lie on a curved surface. For compact hypersurfaces in R^n whose principal curvatures are all nonzero and of one sign, Chen proved every case except the borderline one, the scaling line, where caps of all sizes matter equally. There the bound was known for plane curves, spheres, ellipsoids and paraboloids, and otherwise only away from the critical exponent 2n/(n-1). We prove it on the whole line in every dimension and so complete the conjecture for these hypersurfaces. The same bound holds on the entire cone over the hypersurface. We also prove the critical reverse square function estimate, which bounds a sum of waves by a quantity that ignores all interference. Up to an arbitrarily small power loss, we prove it for the same hypersurfaces and for all smooth cones with this curvature condition transverse to the rays; this was known in low dimensions and for quadrics.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32). 7 of 17 checked statements (the four bounds at r = 2, the two statements that u ≤ w is necessary for patches with nonempty relative interior, and the finite area of a patch) are proved unconditionally, and 10 (covering Theorems 1.1, 2.1, and 8.1 and Lemma 8.2) are proved from three cited results of other authors passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): OpenAI, "Local smoothing for the Euclidean wave equation" (Theorem A.1, preprint) in Theorem 2.1 and in Theorem 1.1 for r > 2; X. Chen (Theorem 1.6, preprint) in Lemma 8.2 for n ≥ 3 (where Lean uses Chen's theorem directly rather than this paper's local-to-global argument) and in the bounds of Theorem 8.1 for n ≥ 3; and Tao, Vargas, and Vega (Theorem 2.3, J. Amer. Math. Soc. 11, 1998) in the bounds of Theorem 8.1 for n ≥ 3; for n = 2, Theorem 8.1 and Lemma 8.2 use no outside result. Propositions 3.1 and 3.2 and Lemma 6.1 are proved in another form, and the cone slicing step is replaced; see the guide in the Lean folder.
+Lean 4 source: https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/v4/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000028&version=1). 8 of 19 checked statements (the bounds of Theorem 1.2 at r = 2 in four forms, the statements that u ≤ w is necessary for patches with nonempty relative interior, the finite area of a patch, and the necessity half of Theorem 1.1) are proved unconditionally, and 11 (covering Theorems 1.1, 1.2, 2.1 and 3.1 and Lemma 2.2) are proved from three cited results of other authors passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): OpenAI, "Local smoothing for the Euclidean wave equation" (Theorem A.1, preprint) in Theorem 3.1 and in Theorem 1.2 for r > 2; X. Chen (Theorem 1.6, preprint) in Lemma 2.2 and in the bounds of Theorems 1.1 and 2.1 for n ≥ 3; and Tao, Vargas, and Vega (Theorem 2.3, J. Amer. Math. Soc. 11, 1998) in the bounds of Theorems 1.1 and 2.1 for n ≥ 3; for n = 2, Theorems 1.1 and 2.1 and Lemma 2.2 use no outside result. Propositions 4.1 and 4.2 and Lemma 7.1 are proved in another form (for n ≥ 3, the input bound in Proposition 4.2(1) is weaker by a factor h^(-2ρ)), and the cone slicing step is replaced. The maximal estimate (G.1), which the paper derives from a cited theorem, is proved in Lean directly. See the guide in the Lean folder.
 
 ## Contents
 
-- `paper/reverse_square_functions_knapp_restriction_v3.pdf` — Preprint PDF (`v3`, 18 pages; MD5 `9556b642c51ae8b248ac30654173548c`)
-- `paper/reverse_square_functions_knapp_restriction_v3.tex` — Complete standalone LaTeX source (`v3`; TeX MD5 `384fef3c19bf42f6c6ff9a3ebf3128af`)
-- `lean/` — Lean 4 formalization (`17` checked statements: `7` unconditional, `10` from three cited results passed as theorem inputs, `0` custom Lean axioms)
-- `comparator/` — Sandboxed `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide
-- `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for the `v3` release files (excluding `timestamps/`)
+- `paper/reverse_square_functions_knapp_restriction_v4.pdf`: the paper (v4, 29 pages).
+- `paper/reverse_square_functions_knapp_restriction_v4.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript (`paper/`): All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

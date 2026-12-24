@@ -14,7 +14,7 @@ open scoped ENNReal NNReal ContDiff RealInnerProductSpace Quaternion
 
 namespace Setup
 
-/-- The energy of a setup satisfies (4.1) with a drift of size `h^{ερ/4}`. -/
+/-- The energy of a setup satisfies (5.1) with a drift of size `h^{ερ/4}`. -/
 theorem exists_weakDrift {d : ℕ} (hd : 1 ≤ d) {P : Params} (hP : P.Valid) :
     ∃ C h₀ : ℝ, 0 < C ∧ 0 < h₀ ∧ h₀ < 1 ∧ ∀ S : Setup d, S.Meets P h₀ → ∀ u, S.IsPotential P u →
       WeakDrift S.b (C * S.h ^ (P.ε * P.ρ / 4)) (S.energy u) := by

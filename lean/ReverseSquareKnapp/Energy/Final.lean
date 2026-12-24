@@ -7,7 +7,7 @@ public import ReverseSquareKnapp.Energy.Torus
 public import ReverseSquareKnapp.Energy.Final.Split
 public import ReverseSquareKnapp.Energy.Final.Depth
 
-/-! # The lower bound (6.3) of the energy by the wave -/
+/-! # The lower bound (7.3) of the energy by the wave -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -43,7 +43,7 @@ theorem norm_refW_le_of_box {d : ℕ} {Y : Slot (d + 1)} {r : ℝ} (hr : 0 ≤ r
         rw [mul_pow (d : ℝ)]
         exact mul_le_mul_of_nonneg_right h (by positivity)
 
-/-- The powers of `s` and `h` in (6.3). -/
+/-- The powers of `s` and `h` in (7.3). -/
 theorem one_le_scale {d : ℕ} (hd : 1 ≤ d) {s h : ℝ} (hh : 0 < h) (hs : h ≤ s) :
     1 ≤ s ^ (2 * d) * h ^ 2 * (h * s)⁻¹ ^ (d + 1) := by
   obtain ⟨k, rfl⟩ : ∃ k, d = k + 1 := ⟨d - 1, by omega⟩
@@ -55,7 +55,7 @@ theorem one_le_scale {d : ℕ} (hd : 1 ≤ d) {s h : ℝ} (hh : 0 < h) (hs : h �
   rw [h1]
   exact one_le_pow₀ ((one_le_div hh).2 hs)
 
-/-- (6.3). The exponent `m` depends only on the dimension. -/
+/-- (7.3). The exponent `m` depends only on the dimension. -/
 theorem exists_final {d : ℕ} (hd : 1 ≤ d) : ∃ m : ℝ, 0 ≤ m ∧ ∀ {P : Params}, P.Valid →
     ∃ C h₀ : ℝ, 0 < C ∧ 0 < h₀ ∧ h₀ < 1 ∧ ∀ S : Setup d, S.Meets P h₀ →
       ∀ u, S.IsPotential P u → ∀ z : Space 3, 2 * S.b < axisDist z → axisDist z < 3 * S.b →

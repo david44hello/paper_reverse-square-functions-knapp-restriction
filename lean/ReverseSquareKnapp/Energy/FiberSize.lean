@@ -48,7 +48,7 @@ lemma pointwise_fiberSize {m : ℕ} {B u : Slot (m + 1) → ℝ} {Y : Slot (m + 
     change mooreDet (m + 1) (hessQ (fun y => B y + θ * u y) Y) = _
     rw [h1, mooreDet_segment v hpos.1, hdet, hv, qPair_qOuter]
 
-/-- The arithmetic of (5.3). -/
+/-- The arithmetic of (6.3). -/
 lemma arith_fiberSize {a lam X I F : ℝ} (ha : 1 ≤ a) (hlam : 0 < lam) (hX : 0 ≤ X) (hI : 0 ≤ I)
     (hIX : I ≤ (a + 1) * (lam * X))
     (hF : F = X + lam⁻¹ * (-(lam * X) / (a + 2) - I / ((a + 1) * (a + 2)))) :
@@ -76,7 +76,7 @@ lemma arith_fiberSize {a lam X I F : ℝ} (ha : 1 ≤ a) (hlam : 0 < lam) (hX : 
     rw [mul_assoc 3, hF']
     nlinarith [mul_nonneg (mul_nonneg ha1.le hX) (sub_nonneg.2 ha)]
 
-/-- The comparison (5.3) of the energy with the depth. -/
+/-- The comparison (6.3) of the energy with the depth. -/
 theorem regionEnergy_bounds {n : ℕ} (hn : 2 ≤ n) {U : Set (Space 3)}
     {O : Space n ≃ₗᵢ[ℝ] Space n} {ℓ : ℝ} {D : Set (Slot (n + 1))} {r B₀ μ u : Slot (n + 1) → ℝ}
     {lam V P : ℝ} {N : Slot (n + 1) → Fin (n + 1) → ℍ[ℝ]} (hreg : IsRegion U O ℓ D r V)

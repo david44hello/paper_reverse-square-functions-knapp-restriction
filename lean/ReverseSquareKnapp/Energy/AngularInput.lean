@@ -6,7 +6,7 @@ public import ReverseSquareKnapp.Energy.ModulationKernel
 public import ReverseSquareKnapp.Energy.Kernel
 public import ReverseSquareKnapp.Energy.AngularInput.Weight
 
-/-! # Proposition 3.2 (1): the angular average of the squared input, with values in `ℓ²` -/
+/-! # Proposition 4.2 (1): the angular average of the squared input, with values in `ℓ²` -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -182,8 +182,8 @@ instance sFinite_angularMeasure (d : ℕ) (h ρ : ℝ) : SFinite (angularMeasure
   unfold angularMeasure
   infer_instance
 
-/-- (3.5), with a sum of squares over a family: at `p = 2(d+1)/d` the angular average of the squares
-costs at most `C h^{-pρ}`. -/
+/-- (4.6), with a sum of squares over a family, for `0 < ρ < 1/4` and frequencies in a fixed patch: at
+`p = 2(d+1)/d` the angular average of the squares costs at most `C h^{-pρ}`. -/
 theorem exists_angular_input {d : ℕ} (hd : 1 ≤ d) {κ₁ κ₂ Rv ρ : ℝ} (hκ₁ : 0 < κ₁) (hρ : 0 < ρ)
     (hρ' : ρ < 1 / 4) : ∃ C : ℝ, 0 < C ∧ ∀ (h ℓ : ℝ) (O : Space (d + 1) ≃ₗᵢ[ℝ] Space (d + 1))
       (M : ℕ) (Λ : Finset (Space (d + 1))) (c : Fin M → Space (d + 1) → ℂ), 0 < h → h < 1 →

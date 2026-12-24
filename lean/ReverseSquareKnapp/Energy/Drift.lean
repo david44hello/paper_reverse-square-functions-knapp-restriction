@@ -7,7 +7,7 @@ public import ReverseSquareKnapp.Energy.Drift.Cutoff
 public import ReverseSquareKnapp.Energy.Drift.Outward
 public import ReverseSquareKnapp.Energy.Drift.Inward
 
-/-! # Lemma 4.1: propagation through an annulus with drift -/
+/-! # Lemma 5.1: propagation through an annulus with drift -/
 
 @[expose] public section
 
@@ -23,7 +23,7 @@ noncomputable def axisDist (z : Space 3) : ℝ := √(z 1 ^ 2 + z 2 ^ 2)
 noncomputable def laplacianThree (η : Space 3 → ℝ) (z : Space 3) : ℝ :=
   ∑ i, iteratedFDeriv ℝ 2 η z ![EuclideanSpace.single i 1, EuclideanSpace.single i 1]
 
-/-- The weak drift inequality (4.1) on `b < s < 3`, tested against nonnegative smooth functions with
+/-- The weak drift inequality (5.1) on `b < s < 3`, tested against nonnegative smooth functions with
 compact support in that region. -/
 def WeakDrift (b ζ : ℝ) (F : Space 3 → ℝ) : Prop :=
   ∀ η : Space 3 → ℝ, ContDiff ℝ ∞ η → HasCompactSupport η → (∀ z, 0 ≤ η z) →
@@ -47,7 +47,7 @@ theorem setIntegral_drift_nonneg {b : ℝ} {F : Space 3 → ℝ}
     0 ≤ ∫ z in S, F z :=
   setIntegral_nonneg hS fun z hz => hF0 z (hSV hz).1 (hSV hz).2
 
-/-- The inner set of (4.2) is measurable. -/
+/-- The inner set of (5.2) is measurable. -/
 theorem measurableSet_driftCore (b : ℝ) :
     MeasurableSet {z : Space 3 | |z 0| ≤ 1 ∧ 2 * b < axisDist z ∧ axisDist z < 3 * b} := by
   have h0 : Continuous fun z : Space 3 => |z 0| := by fun_prop
@@ -271,9 +271,9 @@ theorem inward_powers {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b ≤ 1)
   refine Real.rpow_le_rpow_of_exponent_ge hb hb1 ?_
   rw [hc]; push_cast; linarith
 
-/-- **Lemma 4.1.** For `0 < α < 1/16` there are a band and constants depending only on `α` such that
-the outward bound (4.2) and the inward bound (4.3) hold for all small `b` and all drifts of size at
-most `ζ₀`. The supremum in (4.3) is expressed by an arbitrary upper bound `B`. -/
+/-- **Lemma 5.1.** For `0 < α < 1/16` there are a band and constants depending only on `α` such that
+the outward bound (5.2) and the inward bound (5.3) hold for all small `b` and all drifts of size at
+most `ζ₀`. The supremum in (5.3) is expressed by an arbitrary upper bound `B`. -/
 theorem annulus_drift {α : ℝ} (hα : 0 < α) (hα' : α < 1 / 16) :
     ∃ σ C ζ₀ b₀ A : ℝ, 0 < σ ∧ σ < 1 / 4 ∧ 4 < C ∧ 0 < ζ₀ ∧ 0 < b₀ ∧ b₀ < σ ∧ 0 < A ∧
       ∀ b ζ : ℝ, 0 < b → b < b₀ → 0 ≤ ζ → ζ ≤ ζ₀ → ∀ F : Space 3 → ℝ,

@@ -5,7 +5,7 @@ public import ReverseSquareKnapp.Energy.Potential
 public import ReverseSquareKnapp.Energy.Torus
 public import ReverseSquareKnapp.Energy.Middle.Tail
 
-/-! # The comparison (6.1) of the coherent with the diagonal energy at a fixed radius -/
+/-! # The comparison (7.1) of the coherent with the diagonal energy at a fixed radius -/
 @[expose] public section
 
 namespace ReverseSquareKnapp
@@ -272,7 +272,7 @@ theorem exists_density_compare (hd : 1 ≤ d) {P : Params} (hP : P.Valid) {c C�
     (by positivity) (by nlinarith) (by nlinarith) havg (htail.trans
       (mul_le_mul_of_nonneg_left hlow (by norm_num : (0 : ℝ) ≤ 1 / 2)))
 
-/-- (6.1). The diagonal current is multiplied by `K = C h^{-dη}`, an upper bound for the number of caps that
+/-- (7.1). The diagonal current is multiplied by `K = C h^{-dη}`, an upper bound for the number of caps that
 interact, so that its density dominates the coherent density. -/
 theorem exists_middle (hd : 1 ≤ d) {P : Params} (hP : P.Valid) {c C₀ η σ : ℝ} (hc : 0 < c)
     (hη : 0 < η) (hη' : η < 1 / 8) (hσ : 0 < σ) (hσ' : σ < 1 / 4) :
